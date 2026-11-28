@@ -100,6 +100,10 @@ button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .reveal .dnote,.editing .dnote{display:block}
 .dnote[contenteditable="true"]{background:rgba(125,155,190,.12);border-radius:6px;padding:6px 9px}
 .drefs{display:none;margin-top:8px;font-size:12.5px;line-height:1.6}
+.dcall{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-2px 0 10px}
+.dcall:empty{display:none}
+.dcall button{font-weight:600;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dcall button.live{background:#c25a48;border-color:#c25a48;color:#fff}
 .reveal .drefs{display:block}
 .drefs a{color:var(--gold);text-decoration:none;border-bottom:1px dotted var(--gold);margin-right:14px;white-space:nowrap}
 .drefs a:hover{border-bottom-style:solid}
@@ -177,6 +181,7 @@ button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
     <button id="dDel">Delete</button>
     <button class="dclose" id="dClose">Close</button>
   </div>
+  <div class="dcall" id="dcall"></div>
   <div class="dx" id="dx"></div>
   <div class="opts" id="dopts"></div>
   <div class="rsn"><label for="dreason">Why? — what made you choose that</label>
@@ -381,6 +386,41 @@ const LEVELS=[
 ];
 
 const KEY='triage.v5';
+
+/* ============ voice patients (ElevenLabs agents) ============
+   A card gets a "Phone the patient" button when its text starts with m.
+   Matched on text, not stored in the card, so saved edits in a browser don't hide it.
+   The caller is a fictional, AI-voiced patient; nothing said is a real person. */
+const VOICE=[
+ {m:'Man in his 40s. Two weeks of back pain', id:'agent_9901m8hr4z2kfxxvhan7rd9eb0ge', who:'Kenny'},
+ {m:'Woman in her 30s. Two days of burning on passing urine', id:'agent_3701m8j2gbcnfsjtjz13318ma5t3', who:'Olena'}
+];
+function voiceFor(d){return d&&d.t?VOICE.find(v=>d.t.startsWith(v.m)):null;}
+let callEl=null, callWho=null;
+function loadWidget(){
+  if(document.getElementById('el-widget'))return;
+  const s=document.createElement('script');s.id='el-widget';
+  s.src='https://unpkg.com/@elevenlabs/convai-widget-embed';s.async=true;s.type='text/javascript';
+  document.head.appendChild(s);
+}
+function hangUp(){if(callEl){callEl.remove();callEl=null;callWho=null;}}
+function phone(v){
+  hangUp();loadWidget();
+  callEl=document.createElement('elevenlabs-convai');
+  callEl.setAttribute('agent-id',v.id);
+  callEl.setAttribute('variant','expanded');
+  document.body.appendChild(callEl);callWho=v.who;
+  if(sel!==null)openDrawer(sel,true);
+}
+function drawCall(d){
+  const box=document.getElementById('dcall');const v=voiceFor(d);
+  if(!v||editing){box.innerHTML='';return;}
+  const live=callWho===v.who;
+  box.innerHTML='<button id="callBtn" class="'+(live?'live':'')+'">'+(live?'Hang up':'📞 Phone the patient')+'</button>'+
+    '<span class="small">'+(live?'Press the call button in the panel, allow the microphone, and speak as the GP phoning back.':
+    'Voice simulation: you are the GP phoning back. Up to 8 minutes.')+'</span>';
+  document.getElementById('callBtn').onclick=()=>{live?(hangUp(),drawCall(d)):phone(v);};
+}
 const P=new URLSearchParams(location.search);
 const STUDENT = P.get('student')==='1';
 const ANSWERS = P.get('answers')==='1';
@@ -468,6 +508,7 @@ function openDrawer(i,keep){
   const n=document.getElementById('dnote');n.textContent=d.n;n.contentEditable=editing?'true':'false';
   document.getElementById('drefs').innerHTML=(d.r&&d.r.length)?
     d.r.map(x=>'<a href="'+x.u+'" target="_blank" rel="noopener">'+x.t+' ↗</a>').join(''):'';
+  drawCall(d);
   document.getElementById('dDel').style.display=editing?'':'none';
   document.getElementById('drawer').classList.add('open');
   if(!keep)document.querySelectorAll('.card').forEach(c=>c.classList.toggle('sel',+c.dataset.i===i));
