@@ -364,8 +364,8 @@ const LEVELS=[
   {id:'routine',s:'Routine',    label:'Routine appointment',            c:C.green}
  ],
  calls:[
-  {t:"Man in his 30s, released from prison four days ago. Started on pregabalin inside. No discharge letter. Says he's withdrawing and wants a prescription today.",a:'see',
-   n:"See today — but the appointment is not about the prescription. You have no record of dose, indication or duration, and pregabalin is a Class C controlled drug with an established diversion market. Do not issue blind; do not abruptly stop something he may genuinely be dependent on. Same-day assessment, contact the prison health team, involve the practice pharmacist.",r:[R.preg,R.gmp]},
+  {t:"Man in his 40s, temporary resident, out of prison this week. Wants his pregabalin and diazepam before the weekend. No discharge letter.",a:'see',
+   n:"See today — but the appointment is not about the prescription. You have no record of dose, indication or duration; pregabalin is a Class C controlled drug with an established diversion market, and he wants diazepam on top. Do not issue blind; do not abruptly stop something he may genuinely be dependent on. Same-day assessment, contact the prison health team, involve the practice pharmacist, and safety-net for overdose: tolerance falls in prison.",r:[R.preg,R.gmp]},
   {t:"One-year-old. Tick bite noticed a week ago after a walk. Now a spreading red rash around the site. Child is well, feeding normally, no fever.",a:'see',
    n:"See today. An expanding rash at a tick bite site is erythema migrans until proven otherwise, and NICE says treat early Lyme on clinical appearance — there is no test to wait for. Well child, but the clock matters.",r:[R.ng95]},
   {t:"Woman in her 50s. Referred to gynaecology two months ago for postmenopausal bleeding. No appointment yet. Still bleeding. Angry with reception.",a:'chase',
@@ -396,7 +396,8 @@ const KEY='triage.v5';
    The caller is a fictional, AI-voiced patient; nothing said is a real person. */
 const VOICE=[
  {m:'Two weeks of back pain, now numb', id:'agent_9901m8hr4z2kfxxvhan7rd9eb0ge', who:'Kenny'},
- {m:'Two days of burning on passing urine', id:'agent_3701m8j2gbcnfsjtjz13318ma5t3', who:'Olena'}
+ {m:'Two days of burning on passing urine', id:'agent_3701m8j2gbcnfsjtjz13318ma5t3', who:'Olena'},
+ {m:'out of prison this week. Wants his pregabalin and diazepam', id:'agent_9501m998m1zqfzptj44pa148x7by', who:'Jay'}
 ];
 function voiceFor(d){return d&&d.t?VOICE.find(v=>d.t.includes(v.m)):null;}
 let callEl=null, callWho=null;
