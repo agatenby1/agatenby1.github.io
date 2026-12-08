@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Year 3 GP Blueprint</title>
+<meta name="description" content="Pedagogical blueprint of the twelve Year 3 GP teaching sessions, University of Aberdeen MBChB 2026/27: sessions, methods, MLA capability map, findings and evidence.">
+<!-- All scenarios and cases referenced here are fictional teaching constructs from the published tutor guides. No patient-identifiable information is held in this file. -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --f:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --f-disp:'Fraunces',Georgia,serif;
+  --bg:#eef3fa; --ink:#22364f; --dim:#5a6d87; --faint:#5f6d8f;
+  --glass:rgba(255,255,255,.72); --line:rgba(120,150,185,.32);
+  --solid:#ffffff;
+  --shadow:0 1px 2px rgba(34,54,79,.06),0 4px 12px rgba(34,54,79,.06);
+  --gold:#a97400; --s:1;
+  --red:#c25a48;--goldc:#e0a32e;--teal:#17a2a0;--green:#35a65a;--violet:#7c8cff;--purple:#b569c4;--pink:#d6457c;--ochre:#c9a24a;--slate:#6c7a93;--deep:#33506e;
+}
+html[data-theme="dark"]{
+  --bg:#121a2e; --ink:#eaf0ff; --dim:#9aa8c7; --faint:#8497ad;
+  --glass:rgba(255,255,255,.045); --line:rgba(255,255,255,.10);
+  --solid:#1a2440; --shadow:none; --gold:#ffc83d;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden;font-size:14px;line-height:1.4}
+a{color:var(--gold);text-decoration:underline dotted;text-underline-offset:2px}
+a:hover{text-decoration-style:solid}
+button{font-family:var(--f);font-size:12.5px;background:var(--glass);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;transition:background .18s,transform .18s,color .18s}
+button:hover{background:var(--solid)}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px)}
+.bar h1{font-family:var(--f-disp);font-weight:600;font-size:19px;margin:0 8px 0 0;letter-spacing:-.01em}
+.bar .sub{color:var(--dim);font-size:12px;margin-right:auto}
+.seg{display:flex;gap:4px}
+.tally{flex:0 0 auto;display:flex;gap:14px;align-items:center;padding:6px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--dim);flex-wrap:wrap}
+.tally b{color:var(--ink);font-variant-numeric:tabular-nums}
+.chip{display:inline-block;text-transform:uppercase;font-size:calc(9.5px*var(--s));font-weight:600;letter-spacing:.03em;border-radius:99px;padding:2px 7px;color:#fff;line-height:1.3;white-space:nowrap}
+.board{flex:1 1 auto;min-height:0;overflow:auto;padding:12px 16px}
+.view{display:none}.view.on{display:block}
+/* sessions */
+#vS{column-count:2;column-gap:12px;column-fill:balance}
+@media (max-width:900px){#vS{column-count:1}}
+.card{break-inside:avoid;background:var(--glass);border:1px solid var(--line);border-left:4px solid var(--acc,transparent);border-radius:12px;padding:calc(9px*var(--s)) calc(11px*var(--s));margin:0 0 10px;box-shadow:var(--shadow);backdrop-filter:blur(10px);cursor:pointer;transition:transform .18s,background .18s}
+.card:hover{transform:translateX(3px);background:var(--solid)}
+.card.sel{background:var(--solid);outline:1px solid var(--line)}
+.card .hd{display:flex;align-items:baseline;gap:8px}
+.card .n{font-family:var(--f-disp);font-weight:600;font-size:calc(18px*var(--s));color:var(--acc);min-width:1.4em}
+.card .t{font-weight:600;font-size:calc(14px*var(--s))}
+.card .m{margin-left:auto;color:var(--dim);font-size:calc(11px*var(--s));white-space:nowrap}
+.card .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.card .ilo{color:var(--dim);font-size:calc(12px*var(--s));margin-top:6px}
+.card .caps{margin-top:6px;display:flex;gap:3px;flex-wrap:wrap}
+.cap{font-size:calc(10px*var(--s));font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:6px;padding:1px 5px;color:var(--dim)}
+.cap.T{border-color:var(--teal);color:var(--teal);font-weight:600}
+/* map */
+.gridwrap{overflow:auto}
+table.map{border-collapse:separate;border-spacing:3px;font-size:calc(12px*var(--s));font-variant-numeric:tabular-nums}
+table.map th{font-weight:600;color:var(--dim);font-size:calc(11px*var(--s));text-align:left;padding:2px 6px;white-space:nowrap}
+table.map th.s{text-align:center;cursor:pointer;border-radius:8px;transition:background .15s}
+table.map th.s:hover{background:var(--solid)}
+table.map th.s b{display:block;font-family:var(--f-disp);font-size:calc(15px*var(--s));color:var(--acc)}
+table.map td{text-align:center;min-width:calc(36px*var(--s));height:calc(30px*var(--s));border-radius:8px;background:var(--glass);border:1px solid var(--line);cursor:default;transition:transform .15s,background .15s;font-weight:600;letter-spacing:.04em}
+table.map td.has{cursor:pointer}
+table.map td.has:hover{transform:translateX(2px);filter:brightness(.94)}
+table.map td.l1{background:rgba(23,162,160,.14);border-color:rgba(23,162,160,.4)}
+table.map td.l2{background:rgba(23,162,160,.30);border-color:rgba(23,162,160,.6)}
+table.map td.l3{background:rgba(23,162,160,.52);border-color:var(--teal);color:#fff}
+html[data-theme="dark"] table.map td.l1{background:rgba(23,162,160,.22)}
+html[data-theme="dark"] table.map td.l2{background:rgba(23,162,160,.42)}
+table.map td.tot{background:transparent;border-color:transparent;color:var(--dim);font-weight:600}
+table.map tr.weak th.r{color:var(--red)}
+table.map td.sel{outline:2px solid var(--ink)}
+.legend{display:flex;gap:14px;align-items:center;color:var(--dim);font-size:12px;margin:0 0 10px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:16px;height:14px;border-radius:5px;border:1px solid var(--line);display:inline-block}
+/* findings */
+#vF{column-count:2;column-gap:12px}
+@media (max-width:900px){#vF{column-count:1}}
+.find{break-inside:avoid;background:var(--glass);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:calc(10px*var(--s)) calc(12px*var(--s));margin:0 0 10px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+.find h3{font-family:var(--f-disp);font-weight:600;font-size:calc(15px*var(--s));margin:0 0 4px}
+.find p{margin:4px 0;font-size:calc(12.5px*var(--s))}
+.find .fix{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:calc(12px*var(--s));color:var(--dim)}
+.find .fix b{color:var(--ink)}
+/* drawer */
+.drawer{flex:0 0 auto;max-height:0;overflow:auto;border-top:1px solid var(--line);background:var(--solid);transition:max-height .22s ease;padding:0 16px}
+.drawer.open{max-height:46vh;padding:12px 16px}
+.drawer h2{font-family:var(--f-disp);font-weight:600;font-size:17px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.drawer .x{margin-left:auto}
+.drawer .cols{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px}
+@media (max-width:900px){.drawer .cols{grid-template-columns:1fr}}
+.drawer h4{margin:8px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+.drawer ul,.drawer ol{margin:0;padding-left:18px;font-size:12.5px}
+.drawer li{margin:2px 0}
+.plan{font-size:12.5px;width:100%;border-collapse:collapse}
+.plan td{padding:2px 6px 2px 0;vertical-align:top}
+.plan td:first-child{color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ev{font-size:12px;color:var(--dim)}
+.ev li{margin:3px 0}
+.why{background:var(--glass);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12.5px;margin-top:6px}
+/* overlays */
+.ovl{position:fixed;inset:0;background:rgba(18,26,46,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.ovl.on{display:flex}
+.modal{background:var(--solid);border:1px solid var(--line);border-radius:16px;max-width:860px;width:100%;max-height:88vh;overflow:auto;padding:20px 24px;box-shadow:var(--shadow)}
+.modal h2{font-family:var(--f-disp);font-weight:600;margin:0 0 6px;font-size:21px}
+.modal h3{font-family:var(--f-disp);font-weight:600;margin:14px 0 4px;font-size:15px}
+.modal p,.modal li{font-size:13px}
+.modal ul{padding-left:18px}
+.k{font-size:11px;color:var(--dim)}
+@media print{.bar,.drawer,.tally,.ovl{display:none!important}body{overflow:visible;height:auto}.board{overflow:visible}.view{display:none}.view.on{display:block}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button id="bWhy" title="Why does this matter?">Why?</button>
+  <h1>Year 3 GP Blueprint</h1>
+  <span class="sub">University of Aberdeen MBChB · GP teaching 2026/27 · 12 sessions × 20 MLA capabilities</span>
+  <div class="seg">
+    <button data-v="S" class="on">Sessions</button>
+    <button data-v="M">Capability map</button>
+    <button data-v="F">Findings</button>
+  </div>
+  <button id="bAm" title="Smaller">A−</button><button id="bAp" title="Larger">A+</button>
+  <button id="bT" title="Light / dark">◐</button>
+  
+</div>
+<div class="tally" id="tally"></div>
+<div class="board" id="board">
+  <div class="view on" id="vS"></div>
+  <div class="view" id="vM"></div>
+  <div class="view" id="vF"></div>
+</div>
+<div class="drawer" id="drawer"></div>
+<div class="ovl" id="oWhy"><div class="modal" id="mWhy"></div></div>
+<script>
+// ---------- References (one place; each is clickable in drawers and the Why modal) ----------
+const R={
+ mla:{t:'GMC MLA content map — Domain 3 clinical and professional capabilities',u:'https://www.gmc-uk.org/education/medical-licensing-assessment/mla-content-map/domain-3-clinical-and-professional--capabilities'},
+ ofg:{t:'GMC Outcomes for Graduates (2018)',u:'https://www.gmc-uk.org/education/standards-guidance-and-curricula/standards-and-outcomes/outcomes-for-graduates'},
+ biggs:{t:'Biggs 1996 — constructive alignment, Higher Education',u:'https://doi.org/10.1007/BF00138871'},
+ harden:{t:'Harden & Stamper 1999 — What is a spiral curriculum?, Medical Teacher',u:'https://doi.org/10.1080/01421599979752'},
+ bowen:{t:'Bowen 2006 — Educational strategies to promote clinical diagnostic reasoning, NEJM',u:'https://doi.org/10.1056/NEJMra054782'},
+ schmidt:{t:'Schmidt & Rikers 2007 — How expertise develops: knowledge encapsulation and illness scripts, Medical Education',u:'https://pubmed.ncbi.nlm.nih.gov/18004989/'},
+ snapps:{t:'Wolpaw et al 2003 — SNAPPS: a learner-centred model for case presentation, Academic Medicine',u:'https://www.bumc.bu.edu/facdev-medicine/files/2010/06/SNAPPS.pdf'},
+ cc:{t:'Kurtz & Silverman 1996 — Calgary-Cambridge observation guides, Medical Education',u:'https://doi.org/10.1111/j.1365-2923.1996.tb00724.x'},
+ pearls:{t:'Eppich & Cheng 2015 — PEARLS debriefing framework, Simulation in Healthcare',u:'https://doi.org/10.1097/SIH.0000000000000072'},
+ rudolph:{t:'Rudolph et al 2006 — Debriefing with good judgment, Simulation in Healthcare',u:'https://psnet.ahrq.gov/issue/there-no-such-thing-nonjudgmental-debriefing-theory-and-method-debriefing-good-judgment'},
+ issenberg:{t:'Issenberg et al 2005 — BEME review: features of high-fidelity simulation that lead to learning, Medical Teacher',u:'https://pubmed.ncbi.nlm.nih.gov/16147767/'},
+ cook:{t:'Cook et al 2011 — Technology-enhanced simulation: systematic review and meta-analysis, JAMA',u:'https://pubmed.ncbi.nlm.nih.gov/21900138/'},
+ ericsson:{t:'Ericsson 2004 — Deliberate practice and expert performance in medicine, Academic Medicine',u:'https://pubmed.ncbi.nlm.nih.gov/15383395/'},
+ roediger:{t:'Roediger & Karpicke 2006 — Test-enhanced learning, Psychological Science',u:'https://doi.org/10.1111/j.1467-9280.2006.01693.x'},
+ dunlosky:{t:'Dunlosky et al 2013 — Improving students’ learning with effective techniques, Psychological Science in the Public Interest',u:'https://doi.org/10.1177/1529100612453266'},
+ freeman:{t:'Freeman et al 2014 — Active learning increases performance in STEM, PNAS',u:'https://doi.org/10.1073/pnas.1319030111'},
+ kay:{t:'Kay & LeSage 2009 — Audience response systems: benefits and challenges, Computers & Education',u:'https://ctl.yale.edu/sites/default/files/files/Kay_and_Lesage_2009.pdf'},
+ rutledge:{t:'Rutledge et al 2018 — Gamification in action: theoretical and practical considerations, Academic Medicine',u:'https://pubmed.ncbi.nlm.nih.gov/29465450/'},
+ dornan:{t:'Dornan et al 2007 — Experience-based learning: how students learn in clinical settings, Medical Education',u:'https://pure.hud.ac.uk/en/publications/experience-based-learning-a-model-linking-the-processes-and-outco/'},
+ osce:{t:'Harden et al 1975 — Assessment of clinical competence using the OSCE, BMJ',u:'https://www.bmj.com/content/1/5955/447'},
+ cbl:{t:'Thistlethwaite et al 2012 — BEME guide 23: effectiveness of case-based learning, Medical Teacher',u:'https://wrap.warwick.ac.uk/53772'},
+ sandars:{t:'Sandars 2009 — AMEE guide 44: the use of reflection in medical education, Medical Teacher',u:'https://research.edgehill.ac.uk/en/publications/the-use-of-reflection-in-medical-education-amee-guide-no-44/'},
+ wood:{t:'Wood, Bruner & Ross 1976 — The role of tutoring in problem solving (scaffolding)',u:'https://doi.org/10.1111/j.1469-7610.1976.tb00381.x'},
+ almond:{t:'Almond, Mant & Thompson 2009 — Diagnostic safety-netting, BJGP',u:'https://bjgp.org/content/59/568/872'},
+ bridgland:{t:'Bridgland et al 2023 — Meta-analysis of trigger warnings, Clinical Psychological Science',u:'https://www.psychologicalscience.org/news/2023-october-content-warnings-distress.html'},
+ prober:{t:'Prober & Khan 2013 — Medical education reimagined (flipped classroom), Academic Medicine',u:'https://doi.org/10.1097/ACM.0b013e3182a368bd'},
+ pend:{t:'Pendleton et al 1984 — The Consultation: an approach to learning and teaching (book)',u:''},
+ driscoll:{t:'Driscoll 2007 — Practising Clinical Supervision: What? So what? Now what? (book)',u:''},
+ neigh:{t:'Neighbour 1987 — The Inner Consultation (book; origin of safety-netting as a consultation task)',u:''},
+ skd:{t:'Silverman, Kurtz & Draper 2013 — Skills for Communicating with Patients, 3rd ed. ALOBA and SET-GO (book)',u:''}
+};
+function refs(a){return '<ul class="ev">'+a.map(r=>'<li>'+(r.u?'<a href="'+r.u+'" target="_blank" rel="noopener">'+r.t+' ↗</a>':r.t)+'</li>').join('')+'</ul>';}
+
+// ---------- Teaching methods and the evidence each rests on ----------
+const M={
+ pre:{l:'Pre-reading',c:'var(--slate)',d:'Students read or work cases before the session so contact time goes on application.',r:[R.prober]},
+ cbl:{l:'Case-based',c:'var(--deep)',d:'Structured cases with staged information and tutor-held answers.',r:[R.cbl]},
+ role:{l:'Role play',c:'var(--teal)',d:'Students rehearse a consultation; a peer or the tutor plays the patient.',r:[R.issenberg,R.ericsson]},
+ obs:{l:'Observer',c:'var(--green)',d:'A third student watches and feeds back. Currently with no tool or model named.',r:[R.cc,R.skd,R.pend]},
+ vid:{l:'Video analysis',c:'var(--violet)',d:'Stop-start analysis of a recorded consultation.',r:[R.cc]},
+ poll:{l:'Polling',c:'var(--purple)',d:'Vevox word clouds and multiple choice to surface what the room thinks before telling it.',r:[R.kay]},
+ sba:{l:'SBA quiz',c:'var(--pink)',d:'Single-best-answer questions as retrieval practice and exam rehearsal.',r:[R.roediger,R.dunlosky]},
+ game:{l:'Game',c:'var(--ochre)',d:'Competitive team format simulating duty-doctor pressure.',r:[R.rutledge]},
+ real:{l:'Real patient',c:'var(--red)',d:'Consulting or observing with real patients in a supported setting.',r:[R.dornan]},
+ pp:{l:'Patient Partner',c:'var(--red)',d:'A trained volunteer plays the patient and gives feedback from the patient’s chair.',r:[R.cook]},
+ osce:{l:'OSCE practice',c:'var(--pink)',d:'Timed station with a marking scheme.',r:[R.osce]},
+ refl:{l:'Reflection',c:'var(--green)',d:'Structured reflection on experience, individually or as a group.',r:[R.sandars,R.driscoll]},
+ doc:{l:'Documentation',c:'var(--slate)',d:'Writing a record entry or referral letter from the consultation.',r:[R.bowen]},
+ warn:{l:'Content warning',c:'var(--slate)',d:'Advance notice of emotive content. Evidence that it reduces distress is weak; it is a courtesy, not a safeguard.',r:[R.bridgland]}
+};
+function chip(k){const m=M[k];return '<span class="chip" style="background:'+m.c+'">'+m.l+'</span>';}
+
+// ---------- MLA Domain 3 capabilities (GMC numbering kept) ----------
+const CAP=[
+ [1,'History, examination, differential'],[2,'Investigations: request, interpret, act'],[3,'Acute and emergency plans'],[4,'Chronic condition plans'],[5,'Health promotion and prevention'],[6,'Communicates with patients and relatives'],[7,'Capacity, consent, confidentiality'],[8,'Prescribing and medicines'],[9,'Manages pain'],[10,'Performs procedures safely'],[11,'Palliative and end of life'],[12,'Legal and ethical, incl. EDI'],[13,'Safeguards vulnerable patients'],[14,'Complexity, uncertainty, prioritising'],[15,'Teamwork'],[16,'Manages risk (incl. safety-netting)'],[17,'Uses and records information'],[18,'Guidelines and evidence'],[19,'Reflective practice'],[20,'Self-care and wellbeing']
+];
+const CODE={T:'taught explicitly',P:'practised',O:'observed',C:'checked'};
+
+// ---------- Sessions ----------
+const S=[
+{id:1,name:'Focused Clinical Assessment 1',short:'FCA 1',acc:'var(--teal)',m:['pre','cbl','vid','role','doc'],
+ ilo:['Explain the reasons for the use of focused consultations','Apply the components of clinical reasoning to a patient presenting in general practice','Summarise the key elements of a consultation succinctly','Formulate a likely diagnosis from a focused clinical assessment'],
+ plan:[['9.00','Introductions, ice-breakers, teaching contract'],['9.30','What is an FCA? Reflect on a previous consultation; Calgary-Cambridge; clinical reasoning infographic'],['10.00','Observation-skills videos (selective attention)'],['10.30','VPC video: child with leg pain — stop-start listening and summarising; three model record entries'],['11.00','Four focused-history role plays, tutor as patient'],['11.50','Summarise; one learning point each']],
+ caps:{1:['TP','Student guide teaches inductive v pattern recognition v hypothetico-deductive reasoning and illness scripts; four tutor-as-patient role plays practise it.'],6:['TP','Calgary-Cambridge introduced; active listening exercise; role plays start with an open question.'],14:['T','Student guide has a section on tolerating uncertainty; not revisited in the session plan.'],17:['P','Students write the video consultation up as a record entry and compare with three model summaries.'],19:['P','Opening task reflects on a previous consultation of their own.']},
+ design:'The only session that names a reasoning model. Everything after this practises reasoning without a shared vocabulary.',r:[R.bowen,R.schmidt,R.cc]},
+{id:2,name:'Focused Clinical Assessment 2',short:'FCA 2',acc:'var(--deep)',m:['poll','sba','cbl','vid','doc'],
+ ilo:['Explain which investigations can be performed in primary care and typical turnaround times','Interpret common primary care investigations and decide next steps','Describe reasons a patient might need referral to secondary care','Compose a succinct outpatient referral letter','Deliver a verbal referral by phone for emergency admission'],
+ plan:[['9.00','Recap FCA 1'],['9.15','Vevox case-based SBA quiz on investigations (heart failure, gastroenteritis cases)'],['10.45','Facilitated discussion on referrals'],['11.00','VPC acne video → write an outpatient referral'],['11.30','RCGP chest-pain video → practise a verbal emergency referral']],
+ caps:{1:['P','Cases require differential before investigation choice.'],2:['TPC','Whole first half: which tests are available in GP, turnaround, interpretation (ECG, BNP), drawbacks of investigating; checked by SBA.'],3:['P','Verbal referral for emergency admission.'],4:['P','Heart failure case includes ongoing management.'],6:['P','Explaining a stool result to a patient; referral communication.'],8:['PC','SBA on first-line drug in heart failure.'],14:['T','Discussion of incidentalomas, anxiety and the cost of over-investigation.'],17:['P','Written referral letter.'],18:['T','NICE CKS and ECG library linked in the tutor guide.']},
+ design:'The only session on investigations. Good in itself; nothing later asks students to interpret a result again except one blood test in Sim Cons 1.',r:[R.roediger,R.kay]},
+{id:3,name:'Palliative Care in the Community',short:'Palliative',acc:'var(--purple)',m:['poll','vid','warn','role','obs','refl'],
+ ilo:['Define palliative care and describe how it is delivered in the community','Recognise the role of the wider MDT','Outline the principles of DNACPR','Briefly describe what dying may look like','Describe the GP role in terminal illness including anticipatory medication'],
+ plan:[['9.10','Vevox-led slides: definitions, place of death, MDT, trajectories, DNACPR form passed round'],['10.10','Six-minute video on recognising dying; discussion'],['10.45','Content warning; PPS and just-in-case medication'],['11.00','Home-visit role play in threes with observer; Driscoll’s model for reflection; optional tutor live demo'],['11.45','Learning points and close']],
+ caps:{6:['P','Role play of a difficult home-visit conversation with observer feedback.'],7:['T','DNACPR decision-making and disagreement between clinician and patient.'],8:['T','Just-in-case medication discussed.'],9:['T','Anticipatory medication for symptom control.'],11:['TP','The whole session.'],12:['T','DNACPR ethics; Gold Standards Framework.'],15:['T','Word cloud on who contributes to community palliative care, including third sector.'],18:['T','GSF Proactive Identification Guidance referenced.'],19:['TP','Driscoll’s What / So what / Now what used explicitly after the role play — the only named reflection model in the year.'],20:['T','Students told to raise concerns if affected by the content.']},
+ design:'The best-scaffolded reflection in the year. The observer role still has no tool.',r:[R.driscoll,R.sandars,R.bridgland]},
+{id:4,name:'GP Near Me',short:'Near Me',acc:'var(--red)',m:['real','refl'],
+ ilo:['Participate in a video consultation with a patient, exploring symptoms and perspective','Suggest suitable next steps including examination, point-of-care testing or investigations','With tutor support, formulate a differential and management plan','Describe the advantages and challenges of video consulting'],
+ plan:[['9.00','Briefing, code of conduct, confidentiality'],['9.10','Patient 1 — pair of students consult by Near Me, practice GP in the room with the patient'],['9.40','Patient 2'],['10.30','Patient 3'],['11.00','Patient 4'],['11.30','Debrief and discussion']],
+ caps:{1:['P','First real GP consultation; presenting complaint unknown in advance.'],2:['P','Students propose examination and point-of-care tests; practice GP performs them.'],6:['P','Real patient, video medium, rapport without touch.'],7:['T','Consent process, code of conduct, treating people you know.'],12:['T','Confidentiality guidance and GMC on treating friends and colleagues.'],14:['P','“Put on the spot” with no prior information.'],19:['P','Thirty-minute debrief with suggested questions, no structure.']},
+ design:'Highest authenticity in the year and the thinnest debrief structure. The question list is good; the order is left to the tutor.',r:[R.dornan]},
+{id:5,name:'Shadowing Debrief and Challenge GP',short:'Challenge GP',acc:'var(--ochre)',m:['poll','refl','game','cbl'],
+ ilo:['Reflect on observing a GP at work','Apply non-technical skills: problem-solving, time management, prioritisation, teamwork, leadership','Use clinical reasoning to judge clinical risk appropriately','Integrate knowledge, skills and attitudes into responses that are safe, pragmatic and wise'],
+ plan:[['9.10','Vevox word cloud of presentations seen; two-minute case presentation in pairs; poll on consultation challenges'],['9.40','Challenge GP: four teams, playing cards map to 36 duty-doctor scenarios, one-minute huddles, SWIPE / DUMP / COLLABORATE / BLOCK cards, scored −3 to +3'],['11.45','Winning team, debrief questions, close']],
+ caps:{1:['P','Each scenario needs a working differential from a one-line reception message.'],3:['PC','Acute scenarios (visual loss, hyponatraemia, acute psychosis) scored for safety.'],6:['P','Two-minute peer case presentation; explaining plans to patients within scenarios.'],8:['P','Requests for co-codamol and diazepam; antibiotic request from a specialist nurse.'],13:['P','Headteacher calling about a pupil; unimmunised febrile toddler; nursing-home resident — no tutor guidance on the safeguarding element.'],14:['TPC','The whole game is prioritisation under accumulating load; explicitly framed as the teaching point.'],15:['TP','Tutors asked to describe their real practice team; scenarios include the nurse in tears and the ANP phoning for advice.'],16:['PC','Minus points for unsafe plans; red-flag refusal penalised.'],19:['P','Shadowing worksheet and debrief questions.']},
+ design:'The most inventive design in the year. Scoring is −3 to +3 by tutor judgement with no rubric, so the same answer scores differently in six rooms.',r:[R.rutledge,R.kay]},
+{id:6,name:'Simulated Consultations 1',short:'Sim Cons 1',acc:'var(--green)',m:['role','obs','refl'],
+ ilo:['Complete a consultation from start to finish alone','Scenario A: focused history in treated hypothyroidism, interpret bloods, handle a request to breach confidentiality','Scenario B and C: further full consultations with a second problem or challenge'],
+ plan:[['9.00','Groups of 3–4 with one tutor; three laminated scenarios; peer plays the patient'],['—','Consultation 10–12 minutes; observers take notes; debrief and discussion carries most of the value'],['10.30','Second half of the group repeats']],
+ caps:{1:['P','Full consultation, focused history.'],2:['P','Blood results interpreted live in Scenario A.'],6:['P','Full consultation with peer feedback; observers may be given “a particular task to focus on”.'],7:['P','Spouse asks for information about their partner’s medication.'],12:['P','Confidentiality, Power of Attorney and consent raised in the debrief.'],14:['P','A second, unrelated problem arrives mid-consultation; students asked how that felt.'],19:['P','Self-reflection invited first, then peer feedback.']},
+ design:'Tutor overview says most of the value is in the debrief, then gives a question list and no debrief structure or observer tool.',r:[R.issenberg,R.ericsson,R.pearls]},
+{id:7,name:'Simulated Consultations 2',short:'Sim Cons 2',acc:'var(--green)',m:['role','pp','obs','refl'],
+ ilo:['As Sim Cons 1, with a Patient Partner as the patient','Receive feedback from the patient’s perspective before the debrief'],
+ plan:[['9.00','Groups of 3–4; three scenarios; Patient Partner plays the patient'],['—','Consultation 10–12 minutes; Patient Partner gives feedback then leaves; peer debrief'],['10.30','Second half of the group repeats']],
+ caps:{1:['P','Full consultation.'],6:['P','Patient Partner feedback from the patient’s chair.'],14:['P','Scenario challenges as in Sim Cons 1.'],19:['P','Self-reflection then peer feedback.']},
+ design:'Patient Partner feedback is the strongest feedback signal in the year and arrives unstructured.',r:[R.cook,R.pearls]},
+{id:8,name:'Shadowing in General Practice',short:'Shadowing',acc:'var(--slate)',m:['real','refl','doc'],
+ ilo:['Reflect on the experience of observing a GP at work','Complete a worksheet: anonymised list of every patient seen, and one case explored in detail'],
+ plan:[['—','Morning in a practice in pairs; worksheet emailed to tutor within four days'],['—','Worksheet asks: why has this patient presented and why now; how was history and examination managed in the time; what was challenging; how did the GP close']],
+ caps:{1:['O','Observes a GP take focused histories; worksheet asks how it was done in the time.'],6:['O','Observes consulting.'],7:['T','Confidentiality and anonymised notes required.'],15:['O','Sees the practice team at work.'],17:['T','Worksheet models an anonymised one-line case summary.'],19:['P','Worksheet is a structured reflection.']},
+ design:'The worksheet questions are a reasoning scaffold in disguise. Naming them as one would connect this session to FCA 1.',r:[R.dornan,R.sandars]},
+{id:9,name:'Dermatology in General Practice',short:'Dermatology',acc:'var(--pink)',m:['cbl','doc','sba'],
+ ilo:['Describe any rash or lesion in medical terms','Identify common skin conditions seen in general practice','Outline appropriate management of common skin conditions','Generate a referral letter to secondary care dermatology'],
+ plan:[['9.00','Scene setting; descriptive terms; infographic'],['9.10','Patients 1–4: describe → ask → diagnose → manage (actinic keratosis, hidradenitis…)'],['10.30','Patients 5–8 including a written referral; quick-fire quiz'],['11.50','Summarise']],
+ caps:{1:['PC','Describe-then-diagnose on eight cases; quick-fire quiz checks recognition.'],4:['P','Management of chronic skin disease.'],5:['P','Sun protection and SPF advice in the actinic keratosis case.'],8:['P','Topical treatments discussed.'],17:['P','Referral letter written.']},
+ design:'Pure pattern recognition, which is the right model for dermatology and sits well after FCA 1’s reasoning taxonomy — but the connection is never drawn.',r:[R.schmidt,R.cbl]},
+{id:10,name:'Reproductive Health in General Practice',short:'Reproductive',acc:'var(--violet)',m:['pre','cbl','role','obs'],
+ ilo:['Discuss primary care management of common breast symptoms including when to refer','Describe management of menstrual irregularities and the impact of bleeding','Take a focused history in possible perimenopause and discuss management'],
+ plan:[['9.15','Case 1: a trans man with a breast lump — history, dysphoria, chaperone, referral; role play in threes communicating the referral'],['10.45','Cases 2 and 3: menstrual irregularity, perimenopause'],['11.45','One learning point each']],
+ caps:{1:['P','Three written cases worked before the session.'],4:['P','Perimenopause and menstrual management.'],6:['P','Role play of explaining findings and an urgent referral; observer feeds back.'],7:['T','Chaperones and consent for intimate examination, with a patient for whom examination is distressing.'],12:['T','Gender identity, dysphoria, dignity — the most explicit EDI teaching in the year.'],18:['T','Scottish Referral Guidelines for Suspected Cancer (2025) linked.']},
+ design:'Strong on EDI and on Scottish guidelines. Observer role again unstructured.',r:[R.cbl,R.cc]},
+{id:11,name:'Mental Health in General Practice',short:'Mental health',acc:'var(--deep)',m:['vid','doc','warn','role','obs','sba','refl'],
+ ilo:['Describe a focused psychiatric history in primary care including red flags and risk','Evaluate the consulting techniques used in GP mental health consultations','Summarise management of depression in primary care','Outline assessment and management of self-harm and suicide risk in GP'],
+ plan:[['9.00','Ground rules, safe space'],['9.15','Video of a first presentation of depression, stop-start analysis of technique; students document it'],['10.15','Content warning for self-harm and suicide'],['10.30','Two role plays: self-harm without intent; active suicidality; Prevent Suicide NE Scotland app'],['11.15','Debrief, detention, self-help resources for students and patients'],['11.45','Three SBAs discussed verbally']],
+ caps:{1:['P','Focused psychiatric history and risk assessment in role play.'],3:['P','Actively suicidal patient — same-day management.'],4:['T','Management options for depression in primary care.'],6:['TP','The video analysis is the most explicit teaching of consulting technique after FCA 1: golden minute, three questions in five minutes, cue pick-up.'],8:['T','Antidepressant choice within depression management.'],12:['T','Detention under mental health legislation outlined.'],13:['P','Risk assessment of a vulnerable patient.'],15:['T','Combined care with psychiatry and crisis services.'],16:['P','Suicide risk assessment and crisis planning.'],17:['P','Students document the video consultation.'],19:['P','Debrief.'],20:['T','Student wellbeing and self-help resources named; sharing personal experience framed as optional.']},
+ design:'Covers twelve capabilities, the most of any session, and the only one that teaches consulting technique by video after FCA 1.',r:[R.cc,R.bridgland]},
+{id:12,name:'Paediatrics in General Practice',short:'Paediatrics',acc:'var(--gold)',m:['poll','sba','osce','role'],
+ ilo:['Recognise common causes of abdominal pain in children and outline management','Identify common infant feeding issues and their management','Demonstrate communication skills and safety-netting for common childhood illness'],
+ plan:[['9.10','Vevox SBAs: constipation, red flags, disimpaction, infant feeding — NICE-referenced answers'],['10.45','Two OSCE stations with parent role play and marking schemes'],['11.50','Summarise']],
+ caps:{1:['PC','SBAs on abdominal pain and feeding.'],3:['P','Red flags for constipation and when to admit.'],6:['PC','OSCE stations with marking schemes — the only marked communication in the year.'],8:['PC','Macrogol first line, disimpaction regimen; SBA.'],16:['TP','Safety-netting named as an ILO, taught and marked in the OSCE — the only session where this happens.'],18:['T','NICE constipation guidance cited throughout.']},
+ design:'The only session that teaches safety-netting as an outcome, and it is the last session of the year.',r:[R.osce,R.roediger,R.almond,R.neigh]}
+];
+
+// ---------- Findings ----------
+const F=[
+{t:'Safety-netting is taught last',acc:'var(--red)',cap:16,p:'Capability 16 is an explicit outcome only in Paediatrics, session 12. Students consult real patients and Patient Partners in sessions 4, 6 and 7 with no teaching on what to tell a patient to watch for, when to come back and how.',fix:'<b>Fix:</b> the observer card’s closing row (summary · safety-net · next step) puts it in every role play from session 3 onward; a half-page in the FCA 1 student guide names it. Evidence: Neighbour’s five checkpoints; Almond, Mant & Thompson on diagnostic safety-netting.'},
+{t:'Reasoning named once, practised eleven times',acc:'var(--teal)',cap:1,p:'FCA 1 teaches hypothetico-deductive reasoning and illness scripts. No later guide uses either term. Students present or consult in sessions 4–8 with no shared presenting structure, so each tutor hears a different format.',fix:'<b>Fix:</b> a one-line problem representation plus SNAPPS-lite for every case presentation, printed on the back of the observer card. Evidence: Bowen 2006; Wolpaw 2003.'},
+{t:'Observers in five sessions, no tool',acc:'var(--green)',cap:6,p:'Palliative, Sim Cons 1 and 2, Reproductive Health and Mental Health all seat a student observer. The strongest instruction is “you could give them a particular task to focus on”. No feedback model is named anywhere.',fix:'<b>Fix:</b> one A5 observer card (ALOBA / SET-GO) and a ten-minute PEARLS-style debrief script, both already drafted. Evidence: Kurtz & Silverman; Eppich & Cheng; Rudolph.'},
+{t:'Investigations rest on one session',acc:'var(--deep)',cap:2,p:'FCA 2 does investigations well and nothing afterwards asks students to interpret a result, except one blood test in Sim Cons 1.',fix:'<b>Fix:</b> a result to interpret in one Sim Cons scenario per session and in two Challenge GP scenarios already there (hyponatraemia, TSH). Content work, not design work.'},
+{t:'Four capabilities are near-silent',acc:'var(--purple)',cap:13,p:'Health promotion (5), pain (9), safeguarding (13) and self-care (20) are one or two mentions each. Safeguarding is the sharpest: Challenge GP has a headteacher calling about a pupil and an unimmunised febrile toddler, and gives the tutor nothing on how to unpick either.',fix:'<b>Fix:</b> a safeguarding prompt in the Challenge GP master grid for those scenarios; otherwise these are content gaps for the year team, not for one tutor.'},
+{t:'Nothing is retrieved across sessions',acc:'var(--ochre)',cap:19,p:'Checking happens inside a session (SBAs in 2, 11, 12; OSCE marking in 12; Challenge GP scoring in 5). The only cross-session recall is a verbal “recap FCA 1”. Vevox is already set up in five sessions.',fix:'<b>Fix:</b> three spaced questions from earlier sessions at the start of each one — 36 questions, nearly free. Evidence: Roediger & Karpicke; Dunlosky.'}
+];
+// ---------- Rendering ----------
+const $=s=>document.querySelector(s);
+const board=$('#board'),drawer=$('#drawer');
+let view='S',scale=1,pref=1,sel=null;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+function lvl(code){return code.includes('T')?3:(code.includes('C')||code.length>1)?2:1;}
+
+function renderSessions(){
+  $('#vS').innerHTML=S.map(s=>{
+    const caps=Object.entries(s.caps).sort((a,b)=>a[0]-b[0]).map(([k,v])=>'<span class="cap '+(v[0].includes('T')?'T':'')+'" title="'+esc(CAP[k-1][1])+': '+v[0]+'">'+k+' <small>'+v[0]+'</small></span>').join('');
+    return '<div class="card'+(sel&&sel.k==='s'&&sel.id===s.id?' sel':'')+'" style="--acc:'+s.acc+'" data-s="'+s.id+'">'+
+      '<div class="hd"><span class="n">'+s.id+'</span><span class="t">'+s.name+'</span><span class="m">'+Object.keys(s.caps).length+' capabilities</span></div>'+
+      '<div class="chips">'+s.m.map(chip).join('')+'</div>'+
+      '<div class="ilo">'+s.ilo.length+' outcomes · '+esc(s.ilo[0])+'…</div>'+
+      '<div class="caps">'+caps+'</div></div>';
+  }).join('');
+  $('#vS').querySelectorAll('.card').forEach(c=>c.onclick=()=>openSession(+c.dataset.s));
+}
+
+function renderMap(){
+  const tot={};CAP.forEach(c=>tot[c[0]]=0);
+  let h='<div class="legend"><span><i class="sw" style="background:rgba(23,162,160,.14)"></i> practised or observed</span><span><i class="sw" style="background:rgba(23,162,160,.30)"></i> practised and checked</span><span><i class="sw" style="background:rgba(23,162,160,.52)"></i> taught explicitly</span><span>Codes: T taught · P practised · O observed · C checked</span><span style="color:var(--red)">Red rows: two sessions or fewer</span><span>Click a cell for the evidence; a column header for the session.</span></div>';
+  h+='<div class="gridwrap"><table class="map"><thead><tr><th>MLA capability</th>'+S.map(s=>'<th class="s" style="--acc:'+s.acc+'" data-s="'+s.id+'"><b>'+s.id+'</b>'+s.short+'</th>').join('')+'<th class="s" style="text-align:center">Sessions</th></tr></thead><tbody>';
+  const rows=CAP.map(c=>{const n=S.filter(s=>s.caps[c[0]]).length;return {c,n};}).sort((a,b)=>b.n-a.n||a.c[0]-b.c[0]);
+  rows.forEach(({c,n})=>{
+    h+='<tr class="'+(n<=2?'weak':'')+'"><th class="r">'+c[0]+' '+c[1]+'</th>';
+    S.forEach(s=>{const v=s.caps[c[0]];
+      h+=v?'<td class="has l'+lvl(v[0])+(sel&&sel.k==='c'&&sel.s===s.id&&sel.c===c[0]?' sel':'')+'" data-s="'+s.id+'" data-c="'+c[0]+'" title="'+esc(s.short+' · '+c[1])+'">'+v[0]+'</td>':'<td></td>';});
+    h+='<td class="tot">'+n+'</td></tr>';
+  });
+  h+='</tbody></table></div>';
+  $('#vM').innerHTML=h;
+  $('#vM').querySelectorAll('td.has').forEach(td=>td.onclick=()=>openCell(+td.dataset.s,+td.dataset.c));
+  $('#vM').querySelectorAll('th.s[data-s]').forEach(th=>th.onclick=()=>openSession(+th.dataset.s));
+}
+
+function renderFindings(){
+  $('#vF').innerHTML=F.map((f,i)=>'<div class="find" style="--acc:'+f.acc+'"><h3>'+(i+1)+'. '+f.t+'</h3><p><span class="chip" style="background:'+f.acc+'">Capability '+f.cap+'</span> '+f.p+'</p><div class="fix">'+f.fix+'</div></div>').join('');
+}
+
+function tally(){
+  const taught=CAP.filter(c=>S.some(s=>s.caps[c[0]]&&s.caps[c[0]][0].includes('T'))).length;
+  const checked=CAP.filter(c=>S.some(s=>s.caps[c[0]]&&s.caps[c[0]][0].includes('C'))).length;
+  const weak=CAP.filter(c=>S.filter(s=>s.caps[c[0]]).length<=2).length;
+  const obs=S.filter(s=>s.m.includes('obs')).length;
+  $('#tally').innerHTML='<span><b>12</b> sessions · <b>36</b> contact hours</span><span><b>'+taught+'</b>/20 capabilities taught explicitly somewhere</span><span><b>'+checked+'</b>/20 ever checked</span><span><b>'+weak+'</b>/20 in two sessions or fewer</span><span><b>'+obs+'</b> sessions with a student observer, <b>0</b> with an observer tool</span><span><b>1</b> session that teaches safety-netting (the last)</span>';
+}
+
+function openSession(id){
+  const s=S.find(x=>x.id===id);sel={k:'s',id};
+  const caps=Object.entries(s.caps).sort((a,b)=>a[0]-b[0]).map(([k,v])=>'<li><b>'+k+' '+CAP[k-1][1]+'</b> <span class="cap">'+v[0]+'</span> — '+v[1]+'</li>').join('');
+  drawer.innerHTML='<h2><span style="color:'+s.acc+';font-family:var(--f-disp)">'+s.id+'</span>'+s.name+'<span class="k">'+s.m.map(chip).join(' ')+'</span><button class="x" onclick="closeDrawer()">Close ✕</button></h2>'+
+   '<div class="cols"><div><h4>Intended learning outcomes</h4><ul>'+s.ilo.map(i=>'<li>'+i+'</li>').join('')+'</ul><h4>Session plan</h4><table class="plan">'+s.plan.map(p=>'<tr><td>'+p[0]+'</td><td>'+p[1]+'</td></tr>').join('')+'</table></div>'+
+   '<div><h4>MLA capabilities and why</h4><ul>'+caps+'</ul></div>'+
+   '<div><h4>Design observation</h4><div class="why">'+s.design+'</div><h4>Methods and their evidence</h4>'+refs([...new Set(s.m.flatMap(k=>M[k].r).concat(s.r||[]))])+'</div></div>';
+  drawer.classList.add('open');renderSessions();renderMap();setTimeout(refit,240);
+}
+function openCell(sid,cid){
+  const s=S.find(x=>x.id===sid),c=CAP[cid-1],v=s.caps[cid];sel={k:'c',s:sid,c:cid};
+  const others=S.filter(x=>x.caps[cid]&&x.id!==sid).map(x=>x.id+' '+x.short+' ('+x.caps[cid][0]+')');
+  drawer.innerHTML='<h2><span style="color:'+s.acc+'">'+s.id+'</span>'+s.short+' × capability '+cid+'<button class="x" onclick="closeDrawer()">Close ✕</button></h2>'+
+   '<div class="cols"><div><h4>Capability</h4><p style="font-size:13px;margin:0">'+cid+'. '+c[1]+' <a href="'+R.mla.u+'" target="_blank" rel="noopener">GMC wording ↗</a></p><h4>Code</h4><p style="margin:0;font-size:13px">'+v[0].split('').map(x=>'<b>'+x+'</b> '+CODE[x]).join(' · ')+'</p></div>'+
+   '<div><h4>Evidence in the tutor guide</h4><div class="why">'+v[1]+'</div></div>'+
+   '<div><h4>Elsewhere in the year</h4><p style="font-size:12.5px;margin:0">'+(others.length?others.join(' · '):'<span style="color:var(--red)">Nowhere else.</span>')+'</p><p style="margin-top:8px"><button onclick="openSession('+sid+')">Open session '+sid+' →</button></p></div></div>';
+  drawer.classList.add('open');renderMap();setTimeout(refit,240);
+}
+function closeDrawer(){drawer.classList.remove('open');sel=null;renderSessions();renderMap();setTimeout(refit,240);}
+
+// ---------- Why modal ----------
+function why(){
+  $('#mWhy').innerHTML='<h2>Why does this matter?</h2>'+
+  '<p>Twelve three-hour sessions, six tutors, one cohort. Each session was written as a good session. This page asks the question nobody has written down: what do they add up to against the capabilities the GMC will examine, and where does the year leave the student before Year 4?</p>'+
+  '<h3>What is well supported</h3><ul>'+
+  '<li>Aligning outcomes, activities and checks improves learning more than improving any one of them — '+a(R.biggs)+'.</li>'+
+  '<li>Revisiting a capability at increasing complexity beats teaching it once — '+a(R.harden)+'. This year already behaves as a spiral for history-taking and communication; the map shows which threads it drops.</li>'+
+  '<li>Active formats outperform passive ones on learning and failure rates across hundreds of studies — '+a(R.freeman)+'. Every session here is active.</li>'+
+  '<li>Retrieval and spacing are the two best-evidenced study techniques; most others are weak — '+a(R.dunlosky)+', '+a(R.roediger)+'.</li>'+
+  '<li>Simulation works when it has feedback, repetition and increasing difficulty — '+a(R.issenberg)+', '+a(R.cook)+'. The role plays here have repetition; feedback is the unmanaged variable.</li>'+
+  '<li>Clinical reasoning develops through building illness scripts and through being made to state a problem representation out loud — '+a(R.bowen)+', '+a(R.schmidt)+'.</li>'+
+  '<li>Structured debriefing outperforms unstructured discussion after simulation — '+a(R.pearls)+', '+a(R.rudolph)+'.</li></ul>'+
+  '<h3>What is a defensible position rather than a proven fact</h3><ul>'+
+  '<li>That ALOBA / SET-GO is the right feedback model here. It is chosen because the students already know it from Years 1–3, not because it beats Pendleton in trials — the comparative evidence is thin ('+a(R.cc)+', '+R.skd.t+').</li>'+
+  '<li>That T / P / O / C are the right codes. They are a reading of the tutor guides by one person; a second coder would move some cells. The map is a conversation starter, not an audit.</li>'+
+  '<li>That safety-netting belongs earlier. Neighbour put it in every consultation ('+R.neigh.t+'); '+a(R.almond)+' show how variably it is done. Where to teach it first is a curriculum choice.</li>'+
+  '<li>Gamification: engaging, with modest and mixed evidence on learning outcomes — '+a(R.rutledge)+'.</li></ul>'+
+  '<h3>Where reasonable clinicians disagree</h3><ul>'+
+  '<li>Content warnings before the palliative and mental health sessions. A 2023 meta-analysis found they do not reduce distress and may increase anticipatory anxiety — '+a(R.bridgland)+'. Many tutors still regard them as basic courtesy. Both positions are held in good faith.</li>'+
+  '<li>How much tutor freedom is right. “Your preference” in every guide lets experienced GPs teach well; it also means six different courses. Standardising feedback and debrief while leaving content delivery free is one compromise, not the only one.</li>'+
+  '<li>Whether a classroom GP course should carry health promotion, pain and safeguarding at all, or leave them to placements. The MLA will examine them either way ('+a(R.mla)+').</li></ul>'+
+  '<h3>What this page does not claim</h3><p>It does not grade sessions or tutors. It does not map MLA presentations and conditions (a content audit, separate from capabilities). Codes come from the written guides, not from observing teaching; a tutor may teach safety-netting beautifully in a session whose guide never mentions it.</p>'+
+  '<h3>All references</h3>'+refs(Object.values(R))+'<p class="k">Information governance: every scenario named on this page is a constructed teaching case from the published guides. No patient-identifiable information is held here. Tutor names, contact details and clinical system links from the source pack have been left out deliberately.</p>'+
+  '<p><button onclick="document.getElementById(\'oWhy\').classList.remove(\'on\')">Close</button></p>';
+  $('#oWhy').classList.add('on');
+}
+function a(r){return '<a href="'+r.u+'" target="_blank" rel="noopener">'+r.t.split(' — ')[0]+' ↗</a>';}
+
+// ---------- Chrome ----------
+function setView(v){view=v;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v'+v));refit();}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+$('#bWhy').onclick=why;
+$('#oWhy').onclick=e=>{if(e.target.id==='oWhy')$('#oWhy').classList.remove('on');};
+$('#bT').onclick=()=>{const d=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=d;try{localStorage.setItem('y3bp.theme',d);}catch(e){}};
+try{const t=localStorage.getItem('y3bp.theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+$('#bAm').onclick=()=>{pref=Math.max(.55,pref-.08);refit();};
+$('#bAp').onclick=()=>{pref=Math.min(1.6,pref+.08);refit();};
+function apply(v){scale=Math.min(1.6,Math.max(.55,v));document.documentElement.style.setProperty('--s',scale.toFixed(2));}
+function refit(){apply(pref);autofit();}
+function autofit(){const b=board;let g=0;while(b.scrollWidth>b.clientWidth+2&&scale>0.55&&g++<28){apply(scale-0.04);}}
+window.addEventListener('resize',refit);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){$('#oWhy').classList.remove('on');closeDrawer();}
+  if(e.key==='1')setView('S');if(e.key==='2')setView('M');if(e.key==='3')setView('F');
+  if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&sel&&sel.k==='s'){const n=sel.id+(e.key==='ArrowRight'?1:-1);if(n>=1&&n<=12)openSession(n);}
+});
+renderSessions();renderMap();renderFindings();tally();refit();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refit);
+</script>
+<a href="index.html" id="allyears" style="position:fixed;left:12px;bottom:12px;z-index:9999;font:600 13px Inter,system-ui,sans-serif;padding:9px 14px;border-radius:999px;background:#1f2a3d;color:#fff;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)">← All years</a></body>
+</html>

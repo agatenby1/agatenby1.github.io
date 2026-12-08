@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MBChB Curriculum Mapping</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm academic atlas, a colleague's working map, not a brochure
+   IDEA: the front leaf of a bound curriculum atlas, with three plates to open
+   PICTURE: a two-year capability ledger, Year 1 against Year 3, row per MLA capability
+   COLOUR and TYPE: Atlas house style; deep ink, teal Y1, gold Y2, violet Y3; Fraunces titles, Inter body
+   LAYOUT: title band, three plate cards, the ledger, then caveats */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f6fa,#0e1524);--card:light-dark(#ffffff,#16203350);--line:light-dark(#dfe4ec,#2a3650);
+--ink:light-dark(#1b2538,#e8eef7);--mute:light-dark(#5b6779,#9aa6bb);
+--y1:light-dark(#128a88,#2fc2bf);--y2:light-dark(#a97400,#ffc83d);--y3:light-dark(#5a4bd0,#9488ff);
+--track:light-dark(#eceff4,#1f2a40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.k{font-size:13px;color:var(--mute);font-weight:500}
+h1{font:600 clamp(32px,4.6vw,48px)/1.05 Fraunces,Georgia,serif;margin:6px 0 12px;text-wrap:balance}
+.lede{max-width:68ch;color:var(--mute);margin:0}
+.plates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.plate{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 18px;backdrop-filter:blur(8px);transition:transform .2s,box-shadow .2s;position:relative;overflow:hidden}
+.plate::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--c)}
+.plate:hover,.plate:focus-visible{transform:translateY(-2px);box-shadow:0 10px 30px rgba(10,20,40,.14);outline:none}
+.plate:focus-visible{box-shadow:0 0 0 3px var(--c)}
+.plate h2{font:600 24px/1.1 Fraunces,Georgia,serif;margin:4px 0 0}
+.plate .m{font-size:13px;color:var(--mute)}
+.plate p{margin:0;font-size:15px}
+.figs{display:flex;gap:18px;margin:6px 0 2px}
+.figs b{display:block;font:600 26px/1 Fraunces,Georgia,serif;color:var(--c)}
+.figs span{font-size:13px;color:var(--mute)}
+.go{margin-top:auto;padding-top:8px;font-weight:600;color:var(--c);font-size:15px}
+.strip{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:6px 0 2px}
+.strip i{display:block;height:100%}
+h3{font:600 26px/1.1 Fraunces,Georgia,serif;margin:0 0 6px}
+.ledger{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px clamp(14px,2.4vw,26px);margin-top:16px}
+.lg{display:flex;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--mute);margin:4px 0 14px}
+.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.cap{font-size:14px}.cap.thin{color:#c2453a;font-weight:500}
+.bar{position:relative;height:18px;background:var(--track);border-radius:5px}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:5px}
+.bar em{position:absolute;right:6px;top:0;font:600 12px/18px Inter;font-style:normal;color:var(--mute)}
+.hd{font-size:13px;color:var(--mute);font-weight:600}
+.note{border-left:4px solid var(--y2);background:light-dark(#fff8e8,#2a2414);padding:14px 18px;border-radius:0 12px 12px 0;margin-top:22px}
+.note b{display:block;margin-bottom:4px}
+.note ul{margin:0;padding-left:18px}.note li{margin:3px 0}
+footer{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:860px){.plates{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.row .cap{grid-column:1/-1}.hdrow .cap{display:none}}
+@media(prefers-reduced-motion:reduce){.plate{transition:none}}
+</style>
+</head>
+<body>
+<main class="band">
+  <div class="k">University of Aberdeen · MBChB · Andrew Gatenby · December 2026</div>
+  <h1>Curriculum mapping, Years 1–3</h1>
+  <p class="lede">Three interactive maps of the MBChB curriculum. Years 1 and 3 map GP teaching against the GMC MLA content map’s 20 clinical and professional capabilities. Year 2 is the whole-year timetable, with GP sessions mapped to MLA domains. Open any year to explore it. Each page has an “All years” button to come back here.</p>
+
+  <div class="plates">
+    <a class="plate" href="year1.html" style="--c:var(--y1)">
+      <div class="m">GP teaching · 2026/27</div>
+      <h2>Year 1 GP Blueprint</h2>
+      <div class="figs"><div><b>15</b><span>sessions</span></div><div><b>19/20</b><span>capabilities taught</span></div><div><b>5/20</b><span>ever checked</span></div></div>
+      <p>Capability map, six findings with fixes, and a card for each session. Click any cell for the evidence behind it.</p>
+      <span class="go">Open Year 1 →</span>
+    </a>
+    <a class="plate" href="year2.html" style="--c:var(--y2)">
+      <div class="m">Whole-year timetable · 2025/26</div>
+      <h2>Year 2 Curriculum Atlas</h2>
+      <div class="strip" id="strip" aria-hidden="true"></div>
+      <div class="figs"><div><b>2,815</b><span>sessions</span></div><div><b>12</b><span>blocks</span></div><div><b>17</b><span>GP components mapped</span></div></div>
+      <p>Block → week → day → session mind map with calendar view. Press G for GP sessions, then click one for its MLA mapping.</p>
+      <span class="go">Open Year 2 →</span>
+    </a>
+    <a class="plate" href="year3.html" style="--c:var(--y3)">
+      <div class="m">GP teaching · 2026/27</div>
+      <h2>Year 3 GP Blueprint</h2>
+      <div class="figs"><div><b>12</b><span>sessions</span></div><div><b>16/20</b><span>capabilities taught</span></div><div><b>7/20</b><span>ever checked</span></div></div>
+      <p>Same format as Year 1: capability map, findings and session cards, coded from the 2026/27 tutor and student guides.</p>
+      <span class="go">Open Year 3 →</span>
+    </a>
+  </div>
+
+  <section class="ledger" aria-labelledby="lh">
+    <h3 id="lh">Where each capability is taught, Year 1 against Year 3</h3>
+    <div class="lg"><span><i style="background:var(--y1)"></i>Year 1: sessions touching it, of 15</span><span><i style="background:var(--y3)"></i>Year 3: sessions touching it, of 12</span><span style="color:#c2453a">Red: two sessions or fewer in either year</span></div>
+    <div class="row hdrow"><span class="cap hd">MLA capability (Domain 3)</span><span class="hd">Year 1</span><span class="hd">Year 3</span></div>
+    <div id="rows"></div>
+  </section>
+
+  <div class="note">
+    <b>Read these as working drafts</b>
+    <ul>
+      <li>The MLA coding was done with AI assistance and hasn’t been independently checked against the GMC content map. A second coder would move some cells.</li>
+      <li>Year 2 is a July 2026 snapshot of the 2025/26 MyMBChB timetable. Session types are inferred from tags and titles.</li>
+      <li>Years 1 and 3 cover GP teaching only. Year 2 covers the whole timetable, so compare patterns across years, not raw counts.</li>
+    </ul>
+  </div>
+  <footer>Best on a laptop or desktop. The Year 2 mind map is heavy on a phone.</footer>
+</main>
+<script>
+{
+const CAPS=[
+[1,'History, examination, differential',9,11],[2,'Investigations: request, interpret, act',5,3],[3,'Acute and emergency plans',6,4],
+[4,'Chronic condition plans',6,4],[5,'Health promotion and prevention',8,1],[6,'Communicates with patients and relatives',12,11],
+[7,'Capacity, consent, confidentiality',2,5],[8,'Prescribing and medicines',5,6],[9,'Manages pain',1,1],
+[10,'Performs procedures safely',1,0],[11,'Palliative and end of life',1,1],[12,'Legal and ethical, incl. EDI',6,5],
+[13,'Safeguards vulnerable patients',1,2],[14,'Complexity, uncertainty, prioritising',8,6],[15,'Teamwork',11,4],
+[16,'Manages risk (incl. safety-netting)',5,3],[17,'Uses and records information',1,5],[18,'Guidelines and evidence',4,4],
+[19,'Reflective practice',7,8],[20,'Self-care and wellbeing',4,2]];
+const bar=(n,of,c)=>`<div class="bar" role="img" aria-label="${n} of ${of} sessions"><i style="width:${n/of*100}%;background:var(${c})"></i><em>${n}</em></div>`;
+document.getElementById('rows').innerHTML=CAPS.map(([id,name,a,b])=>
+ `<div class="row"><span class="cap${(a<=2||b<=2)?' thin':''}">${id} · ${name}</span>${bar(a,15,'--y1')}${bar(b,12,'--y3')}</div>`).join('');
+const BL=[['#E17B34',5],['#17A2A0',3],['#6A5AE0',5],['#E0A32E',1],['#D6457C',3],['#6C7A93',4],['#2F80DE',3],['#35A65A',1],['#B569C4',1],['#C25A48',5],['#E0A32E',1],['#243444',1]];
+document.getElementById('strip').innerHTML=BL.map(([c,w])=>`<i style="flex:${w};background:${c}"></i>`).join('');
+}
+</script>
+</body>
+</html>
