@@ -191,7 +191,7 @@ function chip(k){const m=M[k];return '<span class="chip" style="background:'+m.c
 
 // ---------- MLA Domain 3 capabilities (GMC numbering kept) ----------
 const CAP=[
- [1,'History, examination, differential'],[2,'Investigations: request, interpret, act'],[3,'Acute and emergency plans'],[4,'Chronic condition plans'],[5,'Health promotion and prevention'],[6,'Communicates with patients and relatives'],[7,'Capacity, consent, confidentiality'],[8,'Prescribing and medicines'],[9,'Manages pain'],[10,'Performs procedures safely'],[11,'Palliative and end of life'],[12,'Legal and ethical, incl. EDI'],[13,'Safeguards vulnerable patients'],[14,'Complexity, uncertainty, prioritising'],[15,'Teamwork'],[16,'Manages risk (incl. safety-netting)'],[17,'Uses and records information'],[18,'Guidelines and evidence'],[19,'Reflective practice'],[20,'Self-care and wellbeing']
+ [1,'History, examination, differential'],[2,'Investigations: request, interpret, act'],[3,'Acute and emergency plans'],[4,'Chronic condition plans'],[5,'Health promotion and prevention'],[6,'Communicates with patients and relatives'],[7,'Capacity, consent, confidentiality'],[8,'Prescribing and medicines'],[9,'Manages pain'],[10,'Performs procedures safely'],[11,'Palliative and end of life'],[12,'Legal and ethical, incl. EDI'],[13,'Safeguards vulnerable patients'],[14,'Complexity, uncertainty, prioritising'],[15,'Teamwork'],[16,'Manages risk (here: safety-netting)'],[17,'Uses and records information'],[18,'Guidelines and evidence'],[19,'Reflective practice'],[20,'Self-care and wellbeing']
 ];
 const CODE={T:'taught explicitly',P:'practised',O:'observed',C:'checked'};
 
@@ -299,7 +299,7 @@ function renderMap(){
       h+=v?'<td class="has l'+lvl(v[0])+(sel&&sel.k==='c'&&sel.s===s.id&&sel.c===c[0]?' sel':'')+'" data-s="'+s.id+'" data-c="'+c[0]+'" title="'+esc(s.short+' · '+c[1])+'">'+v[0]+'</td>':'<td></td>';});
     h+='<td class="tot">'+n+'</td></tr>';
   });
-  h+='</tbody></table></div>';
+  h+='</tbody></table></div><p class="k" style="margin-top:8px;max-width:calc(100vw - 48px);white-space:normal">About the rows: these are the 20 clinical and professional capabilities in Domain 3 of the GMC’s MLA content map, one of its six domains. The numbers 1–20 are ours, in the order the GMC lists them; the GMC does not number them. Row 16: the GMC’s wording for “Manages risk” is about patient safety and raising concerns and does not mention safety-netting. Safety-netting and red-flag teaching is filed there as our reading, not the GMC’s.</p>';
   $('#vM').innerHTML=h;
   $('#vM').querySelectorAll('td.has').forEach(td=>td.onclick=()=>openCell(+td.dataset.s,+td.dataset.c));
   $('#vM').querySelectorAll('th.s[data-s]').forEach(th=>th.onclick=()=>openSession(+th.dataset.s));
