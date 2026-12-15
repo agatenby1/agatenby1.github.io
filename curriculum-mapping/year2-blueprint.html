@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Year 2 GP Blueprint</title>
+<meta name="description" content="MLA capability map of the nineteen Year 2 GP teaching sessions, University of Aberdeen MBChB 2025/26: sessions, methods, capability heat map, findings and evidence.">
+<!-- Built from the GP-session MLA mapping in the Year 2 Curriculum Atlas and the 2025/26 timetable, not the teaching materials. Cases are referred to by condition only; no patient-identifiable information is held in this file. -->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --f:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --f-disp:'Fraunces',Georgia,serif;
+  --bg:#eef3fa; --ink:#22364f; --dim:#5a6d87; --faint:#5f6d8f;
+  --glass:rgba(255,255,255,.72); --line:rgba(120,150,185,.32);
+  --solid:#ffffff;
+  --shadow:0 1px 2px rgba(34,54,79,.06),0 4px 12px rgba(34,54,79,.06);
+  --gold:#a97400; --s:1;
+  --red:#c25a48;--goldc:#e0a32e;--teal:#17a2a0;--green:#35a65a;--violet:#7c8cff;--purple:#b569c4;--pink:#d6457c;--ochre:#c9a24a;--slate:#6c7a93;--deep:#33506e;
+}
+html[data-theme="dark"]{
+  --bg:#121a2e; --ink:#eaf0ff; --dim:#9aa8c7; --faint:#8497ad;
+  --glass:rgba(255,255,255,.045); --line:rgba(255,255,255,.10);
+  --solid:#1a2440; --shadow:none; --gold:#ffc83d;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overflow:hidden;font-size:14px;line-height:1.4}
+a{color:var(--gold);text-decoration:underline dotted;text-underline-offset:2px}
+a:hover{text-decoration-style:solid}
+button{font-family:var(--f);font-size:12.5px;background:var(--glass);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;transition:background .18s,transform .18s,color .18s}
+button:hover{background:var(--solid)}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:9px 14px;border-bottom:1px solid var(--line);background:var(--glass);backdrop-filter:blur(10px)}
+.bar h1{font-family:var(--f-disp);font-weight:600;font-size:19px;margin:0 8px 0 0;letter-spacing:-.01em}
+.bar .sub{color:var(--dim);font-size:12px;margin-right:auto}
+.seg{display:flex;gap:4px}
+.tally{flex:0 0 auto;display:flex;gap:14px;align-items:center;padding:6px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--dim);flex-wrap:wrap}
+.tally b{color:var(--ink);font-variant-numeric:tabular-nums}
+.chip{display:inline-block;text-transform:uppercase;font-size:calc(9.5px*var(--s));font-weight:600;letter-spacing:.03em;border-radius:99px;padding:2px 7px;color:#fff;line-height:1.3;white-space:nowrap}
+.board{flex:1 1 auto;min-height:0;overflow:auto;padding:12px 16px}
+.view{display:none}.view.on{display:block}
+/* sessions */
+#vS{column-count:2;column-gap:12px;column-fill:balance}
+@media (max-width:900px){#vS{column-count:1}}
+.card{break-inside:avoid;background:var(--glass);border:1px solid var(--line);border-left:4px solid var(--acc,transparent);border-radius:12px;padding:calc(9px*var(--s)) calc(11px*var(--s));margin:0 0 10px;box-shadow:var(--shadow);backdrop-filter:blur(10px);cursor:pointer;transition:transform .18s,background .18s}
+.card:hover{transform:translateX(3px);background:var(--solid)}
+.card.sel{background:var(--solid);outline:1px solid var(--line)}
+.card .hd{display:flex;align-items:baseline;gap:8px}
+.card .n{font-family:var(--f-disp);font-weight:600;font-size:calc(18px*var(--s));color:var(--acc);min-width:1.4em}
+.card .t{font-weight:600;font-size:calc(14px*var(--s))}
+.card .m{margin-left:auto;color:var(--dim);font-size:calc(11px*var(--s));white-space:nowrap}
+.card .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.card .ilo{color:var(--dim);font-size:calc(12px*var(--s));margin-top:6px}
+.card .caps{margin-top:6px;display:flex;gap:3px;flex-wrap:wrap}
+.cap{font-size:calc(10px*var(--s));font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:6px;padding:1px 5px;color:var(--dim)}
+.cap.T{border-color:var(--teal);color:var(--teal);font-weight:600}
+/* map */
+table.map th.s.t2{border-left:2px solid var(--line)}
+table.map th.s{white-space:normal;max-width:calc(74px*var(--s));line-height:1.15;vertical-align:bottom}
+.term{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim);margin:2px 0 8px;column-span:all}
+.gridwrap{overflow:auto}
+table.map{border-collapse:separate;border-spacing:3px;font-size:calc(12px*var(--s));font-variant-numeric:tabular-nums}
+table.map th{font-weight:600;color:var(--dim);font-size:calc(11px*var(--s));text-align:left;padding:2px 6px;white-space:nowrap}
+table.map th.s{text-align:center;cursor:pointer;border-radius:8px;transition:background .15s}
+table.map th.s:hover{background:var(--solid)}
+table.map th.s b{display:block;font-family:var(--f-disp);font-size:calc(15px*var(--s));color:var(--acc)}
+table.map td{text-align:center;min-width:calc(36px*var(--s));height:calc(30px*var(--s));border-radius:8px;background:var(--glass);border:1px solid var(--line);cursor:default;transition:transform .15s,background .15s;font-weight:600;letter-spacing:.04em}
+table.map td.has{cursor:pointer}
+table.map td.has:hover{transform:translateX(2px);filter:brightness(.94)}
+table.map td.l1{background:rgba(23,162,160,.14);border-color:rgba(23,162,160,.4)}
+table.map td.l2{background:rgba(23,162,160,.30);border-color:rgba(23,162,160,.6)}
+table.map td.l3{background:rgba(23,162,160,.52);border-color:var(--teal);color:#fff}
+html[data-theme="dark"] table.map td.l1{background:rgba(23,162,160,.22)}
+html[data-theme="dark"] table.map td.l2{background:rgba(23,162,160,.42)}
+table.map td.tot{background:transparent;border-color:transparent;color:var(--dim);font-weight:600}
+table.map tr.weak th.r{color:var(--red)}
+table.map td.sel{outline:2px solid var(--ink)}
+.legend{display:flex;gap:14px;align-items:center;color:var(--dim);font-size:12px;margin:0 0 10px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.sw{width:16px;height:14px;border-radius:5px;border:1px solid var(--line);display:inline-block}
+/* findings */
+#vF{column-count:2;column-gap:12px}
+@media (max-width:900px){#vF{column-count:1}}
+.find{break-inside:avoid;background:var(--glass);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:12px;padding:calc(10px*var(--s)) calc(12px*var(--s));margin:0 0 10px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+.find h3{font-family:var(--f-disp);font-weight:600;font-size:calc(15px*var(--s));margin:0 0 4px}
+.find p{margin:4px 0;font-size:calc(12.5px*var(--s))}
+.find .fix{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);font-size:calc(12px*var(--s));color:var(--dim)}
+.find .fix b{color:var(--ink)}
+/* drawer */
+.drawer{flex:0 0 auto;max-height:0;overflow:auto;border-top:1px solid var(--line);background:var(--solid);transition:max-height .22s ease;padding:0 16px}
+.drawer.open{max-height:46vh;padding:12px 16px}
+.drawer h2{font-family:var(--f-disp);font-weight:600;font-size:17px;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.drawer .x{margin-left:auto}
+.drawer .cols{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px}
+@media (max-width:900px){.drawer .cols{grid-template-columns:1fr}}
+.drawer h4{margin:8px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+.drawer ul,.drawer ol{margin:0;padding-left:18px;font-size:12.5px}
+.drawer li{margin:2px 0}
+.plan{font-size:12.5px;width:100%;border-collapse:collapse}
+.plan td{padding:2px 6px 2px 0;vertical-align:top}
+.plan td:first-child{color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ev{font-size:12px;color:var(--dim)}
+.ev li{margin:3px 0}
+.why{background:var(--glass);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12.5px;margin-top:6px}
+/* overlays */
+.ovl{position:fixed;inset:0;background:rgba(18,26,46,.45);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+.ovl.on{display:flex}
+.modal{background:var(--solid);border:1px solid var(--line);border-radius:16px;max-width:860px;width:100%;max-height:88vh;overflow:auto;padding:20px 24px;box-shadow:var(--shadow)}
+.modal h2{font-family:var(--f-disp);font-weight:600;margin:0 0 6px;font-size:21px}
+.modal h3{font-family:var(--f-disp);font-weight:600;margin:14px 0 4px;font-size:15px}
+.modal p,.modal li{font-size:13px}
+.modal ul{padding-left:18px}
+.k{font-size:11px;color:var(--dim)}
+@media print{.bar,.drawer,.tally,.ovl{display:none!important}body{overflow:visible;height:auto}.board{overflow:visible}.view{display:none}.view.on{display:block}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <button id="bWhy" title="Why does this matter?">Why?</button>
+  <h1>Year 2 GP Blueprint</h1>
+  <span class="sub">University of Aberdeen MBChB · GP teaching 2025/26 · 19 sessions × 20 MLA capabilities</span>
+  <div class="seg">
+    <button data-v="S" class="on">Sessions</button>
+    <button data-v="M">Capability map</button>
+    <button data-v="F">Findings</button>
+  </div>
+  <button id="bAm" title="Smaller">A−</button><button id="bAp" title="Larger">A+</button>
+  <button id="bT" title="Light / dark">◐</button>
+  
+</div>
+<div class="tally" id="tally"></div>
+<div class="board" id="board">
+  <div class="view on" id="vS"></div>
+  <div class="view" id="vM"></div>
+  <div class="view" id="vF"></div>
+</div>
+<div class="drawer" id="drawer"></div>
+<div class="ovl" id="oWhy"><div class="modal" id="mWhy"></div></div>
+<script>
+// ---------- Data (generated from y2data.py) ----------
+const R={
+ mla:{t:"GMC MLA content map — Domain 3 clinical and professional capabilities",u:"https://www.gmc-uk.org/education/medical-licensing-assessment/mla-content-map/domain-3-clinical-and-professional--capabilities"},
+ mla2:{t:"GMC MLA content map — Domain 2 areas of professional knowledge",u:"https://www.gmc-uk.org/education/medical-licensing-assessment/mla-content-map/domain-2-areas-of-professional-knowledge"},
+ mla1:{t:"GMC MLA content map — Domain 1 areas of clinical practice",u:"https://www.gmc-uk.org/education/medical-licensing-assessment/mla-content-map/domain-1-areas-of-clinical-practice"},
+ psp:{t:"GMC Outcomes for graduates — Practical skills and procedures (MLA Domain 4)",u:"https://www.gmc-uk.org/education/standards-guidance-and-curricula/standards-and-outcomes/outcomes-for-graduates/outcomes-for-graduates---practical-skills-and-procedures/procedures"},
+ mlapdf:{t:"GMC MLA content map, September 2026 update (PDF)",u:"https://www.gmc-uk.org/cdn/documents/20260820---mla-content-map--english--september-2026-update_pdf-115633825.pdf"},
+ biggs:{t:"Biggs 1996 — Enhancing teaching through constructive alignment, Higher Education",u:"https://link.springer.com/content/pdf/10.1007/BF00138871.pdf"},
+ harden:{t:"Harden & Stamper 1999 — What is a spiral curriculum?, Medical Teacher",u:"https://doi.org/10.1080/01421599979752"},
+ freeman:{t:"Freeman et al 2014 — Active learning increases student performance, PNAS",u:"https://doi.org/10.1073/pnas.1319030111"},
+ bowen:{t:"Bowen 2006 — Educational strategies to promote clinical diagnostic reasoning, NEJM",u:"https://doi.org/10.1056/NEJMra054782"},
+ cbl:{t:"Thistlethwaite et al 2012 — BEME guide 23: case-based learning, Medical Teacher",u:"https://wrap.warwick.ac.uk/53772"},
+ cook08:{t:"Cook et al 2008 — Internet-based learning in the health professions: meta-analysis, JAMA",u:"https://doi.org/10.1001/jama.300.10.1181"},
+ roediger:{t:"Roediger & Karpicke 2006 — Test-enhanced learning, Psychological Science",u:"https://doi.org/10.1111/j.1467-9280.2006.01693.x"},
+ dunlosky:{t:"Dunlosky et al 2013 — Improving students’ learning with effective learning techniques, PSPI",u:"https://doi.org/10.1177/1529100612453266"},
+ burgess:{t:"Burgess, McGregor & Mellis 2014 — Medical students as peer tutors: a systematic review, BMC Medical Education",u:"https://doi.org/10.1186/1472-6920-14-115"},
+ sandars:{t:"Sandars 2009 — AMEE guide 44: reflection in medical education, Medical Teacher",u:"https://research.edgehill.ac.uk/en/publications/the-use-of-reflection-in-medical-education-amee-guide-no-44/"},
+ almond:{t:"Almond, Mant & Thompson 2009 — Diagnostic safety-netting, BJGP",u:"https://bjgp.org/content/59/568/872"},
+ skd:{t:"Silverman, Kurtz & Draper 2013 — Skills for Communicating with Patients, 3rd ed. (book; ALOBA and SET-GO)",u:""},
+ dornan:{t:"Dornan et al 2007 — Experience-based learning: a model linking the processes and outcomes of medical students’ workplace learning, Medical Education",u:"https://eprints.hud.ac.uk/id/eprint/1044/"}
+};
+function refs(a){return '<ul class="ev">'+a.map(r=>'<li>'+(r.u?'<a href="'+r.u+'" target="_blank" rel="noopener">'+r.t+' ↗</a>':r.t)+'</li>').join('')+'</ul>';}
+const M={
+ lec:{l:"Lecture",c:"var(--deep)",d:"Whole-cohort lecture; some include case questions to the room.",r:[R.freeman]},
+ rec:{l:"Recorded lecture",c:"var(--slate)",d:"Pre-recorded lecture for self-study.",r:[R.cook08]},
+ tut:{l:"Tutorial",c:"var(--teal)",d:"Small-group tutorial with a GP tutor.",r:[R.cbl]},
+ cbl:{l:"Case-based",c:"var(--violet)",d:"Structured patient cases worked through in the session or module.",r:[R.cbl]},
+ elf:{l:"ELF",c:"var(--purple)",d:"Self-study e-learning module.",r:[R.cook08]},
+ ws:{l:"Model answers",c:"var(--pink)",d:"Worksheet or case studies with answers to check against.",r:[R.roediger,R.dunlosky]},
+ peer:{l:"Peer teaching",c:"var(--green)",d:"Students teach each other a skill and give feedback.",r:[R.burgess,R.skd]},
+ refl:{l:"Reflection",c:"var(--ochre)",d:"Reflection taught or used explicitly.",r:[R.sandars]},
+ obs:{l:"Observation",c:"var(--ochre)",d:"Students watch real consultations and discuss them.",r:[R.dornan]},
+ plac:{l:"Community visit",c:"var(--green)",d:"Students go out to a community setting.",r:[R.dornan]}
+};
+function chip(k){const m=M[k];return '<span class="chip" style="background:'+m.c+'">'+m.l+'</span>';}
+const CAP=[[1, "History, examination, differential"], [2, "Investigations: request, interpret, act"], [3, "Acute and emergency plans"], [4, "Chronic condition plans"], [5, "Health promotion and prevention"], [6, "Communicates with patients and relatives"], [7, "Capacity, consent, confidentiality"], [8, "Prescribing and medicines"], [9, "Manages pain"], [10, "Performs procedures safely"], [11, "Palliative and end of life"], [12, "Legal and ethical, incl. EDI"], [13, "Safeguards vulnerable patients"], [14, "Complexity, uncertainty, prioritising"], [15, "Teamwork"], [16, "Manages risk (incl. safety-netting)"], [17, "Uses and records information"], [18, "Guidelines and evidence"], [19, "Reflective practice"], [20, "Self-care and wellbeing"]];
+const CODE={T:'taught explicitly',P:'practised',O:'observed',C:'checked'};
+const S=[{"id": 1, "term": 1, "wk": "7", "name": "Introductory Lecture and Introduction to MDT", "short": "Intro & MDT", "acc": "var(--slate)", "m": ["lec", "cbl"], "ilo": ["The team around the patient: district nurses, occupational therapists, care managers, pharmacists and others", "Case studies: who is best placed to help with tasks such as meal preparation or dressing changes"], "src": "Timetable: lecture, full year group. Mapping: Team Around the Patient lecture", "design": "Opens the year on the team. One capability, but practised on cases rather than just listed.", "caps": {"15": ["TP", "Introduces the roles of district nurses, OTs, care managers and pharmacists; case studies ask students who is best placed to help."]}}, {"id": 2, "term": 1, "wk": "8", "name": "Realistic Medicine Lecture", "short": "Realistic Medicine", "acc": "var(--teal)", "m": ["lec", "cbl"], "ilo": ["Realistic Medicine and shared decision-making: the BRAN questions (Benefits, Risks, Alternatives, Nothing)", "Burden of treatment and biographical disruption in long-term conditions", "AF case studies: CHA₂DS₂-VASc and ORBIT to guide anticoagulation"], "src": "Timetable: lecture. Mapping: Realistic Medicine lecture", "design": "From 2027 this is replaced by the Complex Patient tutorial and ELF.", "caps": {"4": ["TP", "Burden of treatment and biographical disruption in long-term conditions; AF management plans built on the cases."], "6": ["T", "BRAN framework for shared decision-making; patient context brought into decisions."], "8": ["P", "Case studies: choosing anticoagulation in atrial fibrillation."], "18": ["P", "CHA₂DS₂-VASc and ORBIT used on the cases to guide management."]}}, {"id": 3, "term": 1, "wk": "9", "name": "Ageing and LTC / Disability Interactive Lecture", "short": "Ageing & LTC", "acc": "var(--violet)", "m": ["lec"], "ilo": ["Normal structure and function at the extremes of age: cardiovascular, respiratory and renal decline", "Frailty and physiology linked to long-term conditions"], "src": "Timetable: interactive lecture, full year group. Mapping: Physiology of Ageing / Ageing & LTC", "design": "Mapped almost entirely to Domain 2 (biomedical science). From 2027 replaced by the Complex Patient tutorial and ELF.", "caps": {"4": ["T", "Frailty and the physiology of ageing linked to long-term conditions."]}}, {"id": 4, "term": 1, "wk": "10", "name": "Online Quiz / Revision: Practice Team, Realistic Medicine, Ageing and LTC", "short": "Online quiz", "acc": "var(--pink)", "m": ["elf", "ws"], "ilo": ["Revision of the practice team, Realistic Medicine, ageing, long-term conditions and disability"], "src": "Timetable: self-study. No mapping entry of its own; coded from its title", "design": "The only scheduled retrieval in Year 2 GP, a week after the three lectures it covers. Coded from the timetable title; the quiz itself was not seen.", "caps": {"4": ["C", "Quiz on ageing and long-term conditions (title only; questions not seen)."], "6": ["C", "Quiz on Realistic Medicine and shared decisions (title only)."], "15": ["C", "Quiz on the practice team (title only)."]}}, {"id": 5, "term": 1, "wk": "11–12", "name": "GP Case Learning: GI", "short": "GPCL GI", "acc": "var(--red)", "m": ["tut", "cbl"], "ilo": ["Differential diagnosis of abdominal pain, diarrhoea, PR bleeding and heartburn", "Investigation and management pathways in general practice", "Suspected colorectal and oesophageal cancer: urgent referral", "IBS, IBD, GORD"], "src": "Timetable: 40 tutorial groups. Mapping: GI GPCL tutorial", "design": "The first GP case-learning tutorial, week 11. From here clinical reasoning is practised every few weeks.", "caps": {"1": ["P", "Structured history (red flags, ICE, psychosocial) and abdominal examination for each case."], "2": ["P", "Interpreting FBC, LFT, FIT, coeliac screen and H. pylori results and deciding next steps."], "3": ["P", "Acute abdominal pain: red flags for obstruction, perforation and pancreatitis."], "4": ["P", "Managing GORD with lifestyle change and medication."], "5": ["P", "Smoking, alcohol, diet and exercise in the GORD cases."], "6": ["P", "ICE, explaining in lay terms, negotiating treatment."], "8": ["P", "Choosing and justifying medication for GORD."], "14": ["P", "Problem lists and prioritised differentials, often under uncertainty."], "16": ["P", "PR bleeding and progressive dysphagia: red flags, urgent cancer referral, safety-net advice."]}}, {"id": 6, "term": 1, "wk": "13–14", "name": "GP Live", "short": "GP Live", "acc": "var(--gold)", "m": ["tut", "obs", "refl"], "ilo": ["Observe and discuss real GP consultations on video", "Consultation style, continuity, medication review and the MDT", "A paediatric consultation"], "src": "Timetable: 40 tutorial groups. Mapping: GP Live", "design": "The only session where students see real consultations. Everything is observed, not practised.", "caps": {"1": ["O", "Students watch real consultations and discuss the history and examination."], "6": ["O", "Observation and debrief of ICE, explanation and shared decisions in real consultations."], "13": ["O", "A paediatric consultation is used to discuss safeguarding of children and young people."], "19": ["P", "Reflection and debrief on what was observed."]}}, {"id": 7, "term": 1, "wk": "13–14", "name": "Use of Data Lecture", "short": "Use of Data", "acc": "var(--deep)", "m": ["lec"], "ilo": ["The hierarchy of evidence; epidemiology; critical appraisal", "Relative risk, odds ratios, confidence intervals and p-values", "Evidence-based medicine: evidence, clinical judgement and patient values"], "src": "Timetable: lecture. Mapping: Use of Data lecture", "design": "The year’s only explicit evidence-appraisal teaching.", "caps": {"18": ["TP", "Hierarchy of evidence and critical appraisal; students interpret relative risk, odds ratios, confidence intervals and p-values."]}}, {"id": 8, "term": 1, "wk": "15–16", "name": "GP Case Learning: ENT", "short": "GPCL ENT", "acc": "var(--red)", "m": ["tut", "cbl"], "ilo": ["Acute otitis media, acute rhinosinusitis, BPPV", "Red flags: mastoiditis, meningitis, intracranial spread", "Dizziness and vertigo: BPPV against posterior circulation stroke"], "src": "Timetable: 40 tutorial groups. Mapping: ENT GPCL tutorial", "design": "Procedures appear only as description. The infant case could carry a safeguarding prompt; the mapping does not say it does.", "caps": {"1": ["P", "History and ENT examination with otoscopy; positional dizziness and associated symptoms."], "3": ["P", "Red flags for mastoiditis, meningitis and intracranial spread; stroke against BPPV."], "6": ["P", "Communicating with a child with otitis media and their parents."], "8": ["P", "Antibiotic choice for otitis media and sinusitis."], "10": ["T", "Dix-Hallpike and Epley described here; performed in clinical skills, not in this session."], "16": ["P", "Safety-net advice and escalation thresholds for the infection cases."]}}, {"id": 9, "term": 1, "wk": "17", "name": "Investigations in GP: Online Cases", "short": "Tests online", "acc": "var(--teal)", "m": ["elf", "cbl"], "ilo": ["Bedside tests: urinalysis, pregnancy test", "Hospital-based investigations and timescales", "Obtaining consent for investigations", "Abdominal pain with possible ectopic pregnancy"], "src": "Timetable: online session. Mapping: Investigations in Primary Care module", "design": "The only session built around investigations; consent appears here and in dermatology only.", "caps": {"2": ["TP", "Choosing and interpreting bedside and hospital investigations, including timescales."], "3": ["P", "Abdominal pain with ectopic pregnancy recognised as a surgical emergency."], "7": ["T", "Obtaining patient consent for investigations."]}}, {"id": 10, "term": 1, "wk": "18", "name": "Neurology Lecture (with Patient Partner scripts)", "short": "Neuro", "acc": "var(--violet)", "m": ["lec", "cbl"], "ilo": ["Differential diagnosis of headache and limb weakness", "Migraine, giant cell arteritis, TIA", "Urgent referral and immediate action"], "src": "Timetable: lecture, full year group. Mapping: Neurology / Patient Partner Scripts", "design": "The mapping names Patient Partner scripts but does not say students consult with them. If they do, capability 6 belongs here as P.", "caps": {"1": ["P", "Students build differentials for headache and limb weakness."], "3": ["P", "Recognising when GCA or TIA needs urgent referral or immediate action."], "16": ["P", "Red flags and urgency in headache and weakness."]}}, {"id": 11, "term": 2, "wk": "24–25", "name": "Occupational Health Online Session", "short": "Occ health", "acc": "var(--slate)", "m": ["elf", "cbl"], "ilo": ["The purpose and generation of fit notes", "Phased return to work and amended duties"], "src": "Timetable: online session. Mapping: Occupational Health module", "design": "One of only two sessions touching records. From 2027 replaced by the Complex Patient tutorial and ELF.", "caps": {"4": ["P", "Back pain case: planning a phased return to work and amended duties."], "17": ["TP", "Purpose and completion of fit notes."]}}, {"id": 12, "term": 2, "wk": "25–26", "name": "GP Case Learning: Diabetes", "short": "GPCL Diabetes", "acc": "var(--red)", "m": ["tut", "cbl"], "ilo": ["Type 2 diabetes, pre-diabetes and suspected type 1 diabetes in a child", "Diagnosis, monitoring, treatment and complications", "DKA and HHS risk; primary and secondary prevention"], "src": "Timetable: 40 tutorial groups. Mapping: Diabetes GPCL tutorial", "design": "The richest chronic-disease session in the year.", "caps": {"1": ["P", "History and examination including the diabetic foot."], "2": ["P", "Interpreting HbA1c, lipids, U&E and urinalysis and deciding next steps."], "3": ["T", "Acute emergencies: DKA risk and HHS."], "4": ["P", "Monitoring, treatment escalation and long-term complications."], "5": ["P", "Lifestyle change and prevention in pre-diabetes and type 2 diabetes."], "6": ["P", "Negotiating medication; behaviour change; talking with a child and family."], "8": ["P", "Metformin against sulfonylurea; when to start insulin."], "14": ["P", "Tiredness: a broad differential without over-investigating."], "15": ["P", "Nurses, pharmacists, secondary care and community teams in chronic disease."]}}, {"id": 13, "term": 2, "wk": "31", "name": "Health Inequity Lecture / Seminar", "short": "Health inequity", "acc": "var(--purple)", "m": ["lec"], "ilo": ["The Marmot principles", "The inverse care law", "Social determinants: poverty and housing"], "src": "Timetable: lecture/seminar, full year group. Mapping: Health Inequality & Sustainability lecture", "design": "Mapped only to Domain 2. The seminar element may involve discussion; the mapping does not say.", "caps": {"5": ["T", "Marmot principles and population approaches to inequality."], "12": ["T", "Inequity, the inverse care law and access to care."]}}, {"id": 14, "term": 2, "wk": "32", "name": "Health Promotion Lecture and School Visit Introduction", "short": "Health promotion", "acc": "var(--green)", "m": ["lec"], "ilo": ["Primary, secondary and tertiary prevention", "Wilson and Jungner screening criteria", "Immunisation and screening examples", "Introduction to the school visit"], "src": "Timetable: lecture, full year group. Mapping: Health Promotion lecture", "design": "Sets up the school visit in week 42.", "caps": {"5": ["T", "Levels of prevention, immunisation and screening."], "18": ["T", "Wilson and Jungner criteria for judging a screening programme."]}}, {"id": 15, "term": 2, "wk": "34", "name": "Challenge GP", "short": "Challenge GP", "acc": "var(--gold)", "m": ["tut", "cbl"], "ilo": ["Working as duty GP in a busy practice", "Prioritising tasks under time pressure; using the team", "Escalation, documentation and duty of candour"], "src": "Timetable: 20 tutorial groups. Mapping: Challenge GP", "design": "The broadest single session after the GPCLs. The mapping records no scoring, unlike the Year 3 version.", "caps": {"1": ["P", "Problem lists and prioritised differentials on duty-GP tasks."], "2": ["P", "Deciding which investigations each task needs."], "3": ["P", "Duty-GP scenarios needing escalation."], "12": ["T", "Duty of candour around possible cancer."], "14": ["TP", "Prioritising tasks and decisions under time pressure."], "15": ["TP", "Task prioritisation, time management and using the practice team."], "16": ["P", "Safety-net advice and escalation thresholds."], "17": ["T", "Documentation responsibilities in duty-GP work."]}}, {"id": 16, "term": 2, "wk": "35", "name": "GP Case Learning: Renal / Urinary", "short": "GPCL Renal", "acc": "var(--red)", "m": ["tut", "cbl"], "ilo": ["CKD stage 3b, BPH, UTI and pyelonephritis in older adults", "Medication review, cardiovascular risk, infection management", "Referral thresholds to nephrology and urology"], "src": "Timetable: 20 tutorial groups. Mapping: Renal / Urinary GPCL tutorial", "design": "The source mapping names the two older-adult cases by first name; they are referred to by condition here.", "caps": {"1": ["P", "History and examination for dysuria, haematuria, loin pain and prostatic symptoms."], "2": ["P", "Interpreting U&E, urine dipstick and MSU."], "4": ["P", "CKD staging, medication review and cardiovascular risk."], "5": ["P", "Lifestyle and cardiovascular risk in CKD and pre-diabetes."], "8": ["P", "Antibiotics for UTI; dose adjustment in CKD and older adults; polypharmacy."], "14": ["P", "Multimorbidity, frailty and realistic goals of care."], "15": ["P", "Nurses, pharmacists and secondary care in CKD."], "16": ["P", "CKD deterioration and referral thresholds; safety-netting."]}}, {"id": 17, "term": 2, "wk": "38–39", "name": "GP Case Learning: Dermatology", "short": "GPCL Derm", "acc": "var(--red)", "m": ["tut", "cbl"], "ilo": ["Acne, psoriasis, eczema, viral exanthema, rosacea", "BCC, SCC and melanoma: recognition and urgent referral", "Fever with rash: viral exanthem against meningococcal disease", "Psychosocial burden of skin disease"], "src": "Timetable: 40 tutorial groups. Mapping: Dermatology GPCL tutorial", "design": "The only session where safeguarding, consent and confidentiality are worked on a case. It comes in week 38.", "caps": {"1": ["P", "History and skin inspection with lesion description."], "3": ["P", "Fever with rash: viral exanthem against meningococcal disease."], "6": ["P", "Mood, self-esteem and social withdrawal in acne and psoriasis."], "7": ["P", "Gillick competence and confidentiality with an adolescent."], "8": ["P", "Topical against systemic treatment for acne and psoriasis."], "12": ["P", "The legal basis for breaching an adolescent’s confidentiality."], "13": ["P", "Adolescent using anabolic steroids: safeguarding and whether to breach confidentiality."], "16": ["P", "Suspicious pigmented lesions: urgent referral and safety-netting."]}}, {"id": 18, "term": 2, "wk": "40–41", "name": "GP Case Learning: MSK (and School Visit Preparation)", "short": "GPCL MSK", "acc": "var(--red)", "m": ["tut", "cbl"], "ilo": ["Knee pain, acutely swollen joint, shoulder pain and stiffness, polyarthritis, chronic widespread pain", "Osteoarthritis, inflammatory arthritis, frozen shoulder, PMR, mechanical back pain", "Preparing the school health promotion visit"], "src": "Timetable: 40 tutorial groups. Mapping: MSK GPCL tutorial", "design": "The only session that works on pain.", "caps": {"1": ["P", "History and joint examination."], "4": ["P", "Chronic joint pain and multimorbidity: realistic goals of care."], "5": ["P", "Preparing the school health promotion visit."], "8": ["P", "Choosing analgesia and avoiding harm in older adults."], "9": ["P", "Analgesia for MSK problems; chronic pain and low mood. The only pain management in the year."], "15": ["P", "Physiotherapy and wider MDT input in complex MSK."]}}, {"id": 19, "term": 2, "wk": "42", "name": "School Visit", "short": "School visit", "acc": "var(--green)", "m": ["plac"], "ilo": ["Health promotion delivered in a school"], "src": "Timetable: 20 groups. No mapping entry; coded from its title", "design": "Not in the source mapping at all. Coded from the timetable title only.", "caps": {"5": ["P", "Students deliver health promotion in a school (title only; no guide seen)."]}}];
+const F=[{"t": "Palliative care and self-care are missing", "acc": "var(--red)", "cap": 11, "p": "Palliative and end-of-life care (11) and self-care (20) appear in no Year 2 GP session. Reflection (19) is only in GP Live, pain (9) only in the MSK tutorial, and procedures (10) are described, never done. Years 1 and 3 both teach palliative care and self-care, so the thread drops out for a year.", "fix": "<b>Fix:</b> a content decision for the year team. The quickest home for both is a case added to an existing GPCL."}, {"t": "Safeguarding and consent: one case, in week 38", "acc": "var(--purple)", "cap": 13, "p": "Safeguarding (13), consent and confidentiality (7) are worked on a case only once: the adolescent in the dermatology tutorial. Before that, safeguarding is observed in GP Live and consent named in the investigations module. The infant ENT case and the child with suspected type 1 diabetes carry no recorded prompt.", "fix": "<b>Fix:</b> one question each in the ENT and diabetes cases. The 2027 Complex Patient tutorial’s capacity and safeguarding case would bring this into the first term."}, {"t": "Nothing after week 10 is checked", "acc": "var(--pink)", "cap": 6, "p": "The one scheduled check is the week 10 online quiz on the three opening lectures. No GP case-learning tutorial records a quiz, marking scheme or score.", "fix": "<b>Fix:</b> three or four retrieval questions at the start of each GPCL on the previous one. Evidence: Roediger & Karpicke 2006."}, {"t": "The lectures carry knowledge, not capabilities", "acc": "var(--deep)", "cap": 18, "p": "Seven of the nineteen sessions touch two capabilities or fewer, five of them lectures. Ageing, Use of Data, Health Inequity and Health Promotion map mainly to Domain 2. The capability work sits in the tutorials.", "fix": "<b>Keep, but say so:</b> that is a reasonable division of labour, and the map makes it visible."}, {"t": "The source mapping is coarse", "acc": "var(--slate)", "cap": 1, "p": "Its Domain 3 labels are not GMC capabilities (“clinical reasoning and decision-making”, “communication incl. ICE”, “managing risk, uncertainty and safety netting”). Ten evidence lines are repeated word for word across sessions, and the quiz and school visit are not mapped at all.", "fix": "<b>Fix:</b> a pass through the six GPCL tutor guides would replace the shared lines with session-specific evidence."}, {"t": "What works: reasoning is practised all year", "acc": "var(--green)", "cap": 3, "p": "History and differential, investigations and acute plans (1–3) are practised in eight sessions from week 11 to week 41, in both terms. Challenge GP in week 34 then puts the same skills under time pressure.", "fix": "<b>Keep:</b> this is the spiral Year 1 Term 1 lacks. Evidence: Harden & Stamper 1999."}];
+// ---------- Rendering ----------
+const $=s=>document.querySelector(s);
+const board=$('#board'),drawer=$('#drawer');
+let view='S',scale=1,pref=1,sel=null;
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const wk=s=>s.wk==='—'?'week not given':'week '+s.wk;
+
+function lvl(code){return code.includes('T')?3:(code.includes('C')||code.length>1)?2:1;}
+
+function card(s){
+  const caps=Object.entries(s.caps).sort((a,b)=>a[0]-b[0]).map(([k,v])=>'<span class="cap '+(v[0].includes('T')?'T':'')+'" title="'+esc(CAP[k-1][1])+': '+v[0]+'">'+k+' <small>'+v[0]+'</small></span>').join('');
+  return '<div class="card'+(sel&&sel.k==='s'&&sel.id===s.id?' sel':'')+'" style="--acc:'+s.acc+'" data-s="'+s.id+'">'+
+    '<div class="hd"><span class="n">'+s.id+'</span><span class="t">'+esc(s.name)+'</span><span class="m">'+wk(s)+' · '+Object.keys(s.caps).length+(Object.keys(s.caps).length===1?' capability':' capabilities')+'</span></div>'+
+    '<div class="chips">'+s.m.map(chip).join('')+'</div>'+
+    '<div class="ilo">'+s.ilo.length+' outcomes · '+esc(s.ilo[0])+'…</div>'+
+    '<div class="caps">'+caps+'</div></div>';
+}
+function renderSessions(){
+  $('#vS').innerHTML='<div class="term">Term 1</div>'+S.filter(s=>s.term===1).map(card).join('')+'<div class="term">Term 2</div>'+S.filter(s=>s.term===2).map(card).join('');
+  $('#vS').querySelectorAll('.card').forEach(c=>c.onclick=()=>openSession(+c.dataset.s));
+}
+
+function renderMap(){
+  let h='<div class="legend"><span><i class="sw" style="background:rgba(23,162,160,.14)"></i> practised</span><span><i class="sw" style="background:rgba(23,162,160,.30)"></i> practised and checked</span><span><i class="sw" style="background:rgba(23,162,160,.52)"></i> taught explicitly</span><span>Codes: T taught · P practised · O observed · C checked</span><span style="color:var(--red)">Red rows: two sessions or fewer</span><span>Click a cell for the evidence; a column header for the session.</span></div>';
+  h+='<div class="gridwrap"><table class="map"><thead><tr><th>MLA capability</th>'+S.map(s=>'<th class="s'+(s.id===11?' t2':'')+'" style="--acc:'+s.acc+'" data-s="'+s.id+'" title="'+esc(s.name+' ('+wk(s)+')')+'"><b>'+s.id+'</b>'+esc(s.short)+'</th>').join('')+'<th class="s" style="text-align:center">Sessions</th></tr></thead><tbody>';
+  const rows=CAP.map(c=>{const n=S.filter(s=>s.caps[c[0]]).length;return {c,n};}).sort((a,b)=>b.n-a.n||a.c[0]-b.c[0]);
+  rows.forEach(({c,n})=>{
+    h+='<tr class="'+(n<=2?'weak':'')+'"><th class="r">'+c[0]+' '+c[1]+'</th>';
+    S.forEach(s=>{const v=s.caps[c[0]];
+      h+=v?'<td class="has l'+lvl(v[0])+(sel&&sel.k==='c'&&sel.s===s.id&&sel.c===c[0]?' sel':'')+'" data-s="'+s.id+'" data-c="'+c[0]+'" title="'+esc(s.short+' · '+c[1])+'">'+v[0]+'</td>':'<td></td>';});
+    h+='<td class="tot">'+n+'</td></tr>';
+  });
+  h+='</tbody></table></div><p class="k" style="margin-top:8px">Sessions 1–10 are Term 1, 11–19 Term 2. Codes are read from the GP mapping inside the Year 2 atlas, not from the slides or tutor guides; a second coder would move some cells.</p>';
+  $('#vM').innerHTML=h;
+  $('#vM').querySelectorAll('td.has').forEach(td=>td.onclick=()=>openCell(+td.dataset.s,+td.dataset.c));
+  $('#vM').querySelectorAll('th.s[data-s]').forEach(th=>th.onclick=()=>openSession(+th.dataset.s));
+}
+
+function renderFindings(){
+  $('#vF').innerHTML=F.map((f,i)=>'<div class="find" style="--acc:'+f.acc+'"><h3>'+(i+1)+'. '+f.t+'</h3><p><span class="chip" style="background:'+f.acc+'">Capability '+f.cap+'</span> '+f.p+'</p><div class="fix">'+f.fix+'</div></div>').join('');
+}
+
+function tally(){
+  const taught=CAP.filter(c=>S.some(s=>s.caps[c[0]]&&s.caps[c[0]][0].includes('T'))).length;
+  const checked=CAP.filter(c=>S.some(s=>s.caps[c[0]]&&s.caps[c[0]][0].includes('C'))).length;
+  const weak=CAP.filter(c=>S.filter(s=>s.caps[c[0]]).length<=2).length;
+  $('#tally').innerHTML='<span><b>'+S.length+'</b> sessions · <b>'+S.filter(s=>s.term===1).length+'</b> in Term 1, <b>'+S.filter(s=>s.term===2).length+'</b> in Term 2</span><span><b>'+taught+'</b>/20 capabilities taught explicitly somewhere</span><span><b>'+checked+'</b>/20 ever checked</span><span><b>'+weak+'</b>/20 in two sessions or fewer</span><span><b>'+S.filter(s=>s.term===1&&[1,2,3].some(c=>s.caps[c]&&s.caps[c][0].includes('P'))).length+'</b> Term 1 sessions where students work a clinical case</span><span><b>0</b> sessions touching palliative care or self-care</span>';
+}
+
+function openSession(id){
+  const s=S.find(x=>x.id===id);sel={k:'s',id};
+  const caps=Object.entries(s.caps).sort((a,b)=>a[0]-b[0]).map(([k,v])=>'<li><b>'+k+' '+CAP[k-1][1]+'</b> <span class="cap">'+v[0]+'</span> — '+esc(v[1])+'</li>').join('');
+  drawer.innerHTML='<h2><span style="color:'+s.acc+';font-family:var(--f-disp)">'+s.id+'</span>'+esc(s.name)+'<span class="k">'+s.m.map(chip).join(' ')+'</span><button class="x" onclick="closeDrawer()">Close ✕</button></h2>'+
+   '<div class="cols"><div><h4>Learning outcomes (as listed in the mapping)</h4><ul>'+s.ilo.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul><h4>When and source</h4><table class="plan"><tr><td>Term '+s.term+'</td><td>'+wk(s)+'</td></tr><tr><td>Source</td><td>'+esc(s.src)+'</td></tr></table></div>'+
+   '<div><h4>MLA capabilities and why</h4><ul>'+caps+'</ul></div>'+
+   '<div><h4>Design observation</h4><div class="why">'+esc(s.design)+'</div><h4>Methods and their evidence</h4>'+refs([...new Set(s.m.flatMap(k=>M[k].r))])+'</div></div>';
+  drawer.classList.add('open');renderSessions();renderMap();setTimeout(refit,240);
+}
+function openCell(sid,cid){
+  const s=S.find(x=>x.id===sid),c=CAP[cid-1],v=s.caps[cid];sel={k:'c',s:sid,c:cid};
+  const others=S.filter(x=>x.caps[cid]&&x.id!==sid).map(x=>x.id+' '+x.short+' ('+x.caps[cid][0]+')');
+  drawer.innerHTML='<h2><span style="color:'+s.acc+'">'+s.id+'</span>'+esc(s.short)+' × capability '+cid+'<button class="x" onclick="closeDrawer()">Close ✕</button></h2>'+
+   '<div class="cols"><div><h4>Capability</h4><p style="font-size:13px;margin:0">'+cid+'. '+c[1]+' <a href="'+R.mla.u+'" target="_blank" rel="noopener">GMC wording ↗</a></p><h4>Code</h4><p style="margin:0;font-size:13px">'+v[0].split('').map(x=>'<b>'+x+'</b> '+CODE[x]).join(' · ')+'</p></div>'+
+   '<div><h4>Evidence in the mapping</h4><div class="why">'+esc(v[1])+'</div></div>'+
+   '<div><h4>Elsewhere in the year</h4><p style="font-size:12.5px;margin:0">'+(others.length?esc(others.join(' · ')):'<span style="color:var(--red)">Nowhere else.</span>')+'</p><p style="margin-top:8px"><button onclick="openSession('+sid+')">Open session '+sid+' →</button></p></div></div>';
+  drawer.classList.add('open');renderMap();setTimeout(refit,240);
+}
+function closeDrawer(){drawer.classList.remove('open');sel=null;renderSessions();renderMap();setTimeout(refit,240);}
+
+// ---------- Why modal ----------
+function a(r){return '<a href="'+r.u+'" target="_blank" rel="noopener">'+r.t.split(' — ')[0]+' ↗</a>';}
+function why(){
+  $('#mWhy').innerHTML='<h2>Why does this matter?</h2>'+
+  '<p>Nineteen Year 2 GP sessions across two terms in 2025/26: lectures, online modules, GP Live, Challenge GP and six GP case-learning tutorials. This page asks what they add up to against the capabilities the GMC will examine, and when in the year students first practise each one rather than hear about it.</p>'+
+  '<h3>What is well supported</h3><ul>'+
+  '<li>Outcomes, teaching activities and assessment should point the same way — '+a(R.biggs)+'. The map can show the first two; the assessment column is missing.</li>'+
+  '<li>Revisiting a capability at rising complexity beats teaching it once — '+a(R.harden)+'. Clinical reasoning already does this in Year 2.</li>'+
+  '<li>Active formats outperform passive ones on learning and failure rates across hundreds of studies — '+a(R.freeman)+'.</li>'+
+  '<li>Retrieval practice is among the best-evidenced study techniques — '+a(R.roediger)+', '+a(R.dunlosky)+'. The two model-answer tasks are retrieval in all but name.</li>'+
+  '<li>Internet-based learning does about as well as traditional teaching, and far better than nothing — '+a(R.cook08)+'.</li></ul>'+
+  '<h3>What is a defensible position rather than a proven fact</h3><ul>'+
+  '<li>That T / P / O / C are the right codes, and that discussing a case counts as practice. They are one reader’s reading of a summary of the teaching. A second coder would move some cells.</li>'+
+  '<li>That palliative care and self-care must appear in Year 2. They are in Years 1 and 3; whether a year’s gap matters is a judgement for the year team.</li>'+
+  '<li>That peer teaching helps the tutor as much as the tutee — '+a(R.burgess)+' finds benefits but mostly self-reported.</li>'+
+  '<li>Case-based learning: liked and plausibly effective, with evidence mostly on satisfaction — '+a(R.cbl)+'.</li></ul>'+
+  '<h3>What this page does not claim</h3><p>It does not grade sessions or the people who wrote them. It is built from the GP mapping held in the Year 2 atlas and the 2025/26 timetable, not from the slides, tutor guides or observed teaching. The online quiz and school visit are coded from their titles only. A tutor may do far more in the room than the summary records.</p>'+
+  '<h3>All references</h3>'+refs(Object.values(R))+'<p class="k">Information governance: patient cases are referred to by condition only. The source mapping names two renal tutorial cases by first name; those names are not carried here. No staff names or contact details were in the source.</p>'+
+  '<p><button onclick="document.getElementById(\'oWhy\').classList.remove(\'on\')">Close</button></p>';
+  $('#oWhy').classList.add('on');
+}
+
+// ---------- Chrome ----------
+function setView(v){view=v;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id==='v'+v));refit();}
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+$('#bWhy').onclick=why;
+$('#oWhy').onclick=e=>{if(e.target.id==='oWhy')$('#oWhy').classList.remove('on');};
+$('#bT').onclick=()=>{const d=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=d;try{localStorage.setItem('y2bp.theme',d);}catch(e){}};
+try{const t=localStorage.getItem('y2bp.theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}
+$('#bAm').onclick=()=>{pref=Math.max(.55,pref-.08);refit();};
+$('#bAp').onclick=()=>{pref=Math.min(1.6,pref+.08);refit();};
+function apply(v){scale=Math.min(1.6,Math.max(.55,v));document.documentElement.style.setProperty('--s',scale.toFixed(2));}
+function refit(){apply(pref);autofit();}
+function over(){const b=board,w=document.querySelector('.view.on .gridwrap');return b.scrollWidth>b.clientWidth+2||(w&&w.scrollWidth>w.clientWidth+2);}
+function autofit(){let g=0;while(over()&&scale>0.55&&g++<28){apply(scale-0.04);}}
+window.addEventListener('resize',refit);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){$('#oWhy').classList.remove('on');closeDrawer();}
+  if(e.key==='1')setView('S');if(e.key==='2')setView('M');if(e.key==='3')setView('F');
+  if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&sel&&sel.k==='s'){const n=sel.id+(e.key==='ArrowRight'?1:-1);if(n>=1&&n<=S.length)openSession(n);}
+});
+renderSessions();renderMap();renderFindings();tally();refit();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refit);
+</script>
+<a href="index.html" id="allyears" style="position:fixed;right:12px;bottom:12px;z-index:9999;font:600 13px Inter,system-ui,sans-serif;padding:9px 14px;border-radius:999px;background:#1f2a3d;color:#fff;text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)">← All years</a>
+</body>
+</html>
