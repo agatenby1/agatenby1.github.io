@@ -44,7 +44,7 @@ h3{font:600 26px/1.1 Fraunces,Georgia,serif;margin:0 0 6px}
 .lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
 .row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}
 .row:first-of-type{border-top:0}
-.cap{font-size:14px}.cap.thin{color:#c2453a;font-weight:500}
+.cap{font-size:14px}.row.gen{opacity:.55}.row.gen .cap{font-style:italic}.cap.thin{color:#c2453a;font-weight:500}
 .bar{position:relative;height:18px;background:var(--track);border-radius:5px}
 .bar i{position:absolute;inset:0 auto 0 0;border-radius:5px}
 .bar em{position:absolute;right:6px;top:0;font:600 12px/18px Inter;font-style:normal;color:var(--mute)}
@@ -62,28 +62,28 @@ footer{font-size:13px;color:var(--mute);margin-top:18px}
 <main class="band">
   <div class="k">University of Aberdeen · MBChB · Andrew Gatenby · December 2026</div>
   <h1>Curriculum mapping, Years 1–3</h1>
-  <p class="lede">GP teaching in each of Years 1–3 mapped against the 20 clinical and professional capabilities in the GMC’s MLA content map, all in the same format, plus the whole Year 2 timetable as a zoomable atlas. Open any year to explore it. Each page has an “All years” button to come back here.</p>
+  <p class="lede">GP teaching in each of Years 1–3 mapped against the GMC’s 26 Outcomes for graduates, in the GMC’s own numbering, with every evidence line citing a lettered sub-outcome and cross-referenced to the MLA content map. All three years use the same format, plus the whole Year 2 timetable as a zoomable atlas. Open any year to explore it.</p>
 
   <div class="plates">
     <a class="plate" href="year1.html" style="--c:var(--y1)">
       <div class="m">GP teaching · 2026/27</div>
       <h2>Year 1 GP Blueprint</h2>
-      <div class="figs"><div><b>15</b><span>sessions</span></div><div><b>18/20</b><span>capabilities taught</span></div><div><b>5/20</b><span>ever checked</span></div></div>
-      <p>Capability map, six findings with fixes, and a card for each session. Click any cell for the evidence behind it.</p>
+      <div class="figs"><div><b>15</b><span>sessions</span></div><div><b>19/24</b><span>outcomes taught</span></div><div><b>6/24</b><span>ever checked</span></div></div>
+      <p>Outcomes map, six findings with fixes, and a card for each session. Click any cell for the evidence behind it.</p>
       <span class="go">Open Year 1 →</span>
     </a>
     <a class="plate" href="year2-blueprint.html" style="--c:var(--y2)">
       <div class="m">GP teaching · 2025/26</div>
       <h2>Year 2 GP Blueprint</h2>
-      <div class="figs"><div><b>19</b><span>sessions</span></div><div><b>11/20</b><span>capabilities taught</span></div><div><b>3/20</b><span>ever checked</span></div></div>
-      <p>Same format: capability map, findings and session cards, coded from the GP mapping held in the Year 2 atlas.</p>
+      <div class="figs"><div><b>19</b><span>sessions</span></div><div><b>11/24</b><span>outcomes taught</span></div><div><b>3/24</b><span>ever checked</span></div></div>
+      <p>Same format: outcomes map, findings and session cards, coded from the GP mapping held in the Year 2 atlas.</p>
       <span class="go">Open Year 2 →</span>
     </a>
     <a class="plate" href="year3.html" style="--c:var(--y3)">
       <div class="m">GP teaching · 2026/27</div>
       <h2>Year 3 GP Blueprint</h2>
-      <div class="figs"><div><b>12</b><span>sessions</span></div><div><b>15/20</b><span>capabilities taught</span></div><div><b>6/20</b><span>ever checked</span></div></div>
-      <p>Same format as Year 1: capability map, findings and session cards, coded from the 2026/27 tutor and student guides.</p>
+      <div class="figs"><div><b>12</b><span>sessions</span></div><div><b>11/24</b><span>outcomes taught</span></div><div><b>6/24</b><span>ever checked</span></div></div>
+      <p>Same format as Year 1: outcomes map, findings and session cards, coded from the 2026/27 tutor and student guides.</p>
       <span class="go">Open Year 3 →</span>
     </a>
     <a class="plate wide" href="year2.html" style="--c:var(--y2)">
@@ -91,23 +91,23 @@ footer{font-size:13px;color:var(--mute);margin-top:18px}
       <h2>Year 2 Curriculum Atlas</h2>
       <div class="strip" id="strip" aria-hidden="true"></div>
       <div class="figs"><div><b>2,815</b><span>sessions</span></div><div><b>12</b><span>blocks</span></div><div><b>17</b><span>GP components mapped</span></div></div>
-      <p>The whole of Year 2, not just GP: block → week → day → session mind map with a calendar view. Press G for GP sessions, then click one for its MLA mapping.</p>
+      <p>The whole of Year 2, not just GP: block → week → day → session mind map with a calendar view. Press G for GP sessions, then click one for its original MLA mapping.</p>
       <span class="go">Open the atlas →</span>
     </a>
   </div>
 
   <section class="ledger" aria-labelledby="lh">
-    <h3 id="lh">Where each capability is taught, Years 1 to 3</h3>
+    <h3 id="lh">Where each Outcome for graduates is taught, Years 1 to 3</h3>
     <div class="lg"><span><i style="background:var(--y1)"></i>Sessions touching it. Year 1: of 15</span><span><i style="background:var(--y2)"></i>Year 2: of 19</span><span><i style="background:var(--y3)"></i>Year 3: of 12</span><span style="color:#c2453a">Red: two sessions or fewer in any year</span></div>
-    <div class="row hdrow"><span class="cap hd">MLA capability (Domain 3)</span><span class="hd">Year 1</span><span class="hd">Year 2</span><span class="hd">Year 3</span></div>
+    <div class="row hdrow"><span class="cap hd">Outcomes for graduates (GMC numbering)</span><span class="hd">Year 1</span><span class="hd">Year 2</span><span class="hd">Year 3</span></div>
     <div id="rows"></div>
-    <p style="font-size:13px;opacity:.75;margin:12px 0 0">The rows are the 20 clinical and professional capabilities in Domain 3 of the GMC’s MLA content map, one of its six domains. The numbers are ours, in the GMC’s page order; the GMC does not number them. Safety-netting is not a term in the MLA content map or Outcomes for Graduates; it is counted under 14 (complexity and uncertainty) and red flags under 3. Row 16, “Manages risk”, means raising patient-safety concerns in the GMC’s wording, and no GP session is recorded as teaching it.</p>
+    <p style="font-size:13px;opacity:.75;margin:12px 0 0">Rows are the GMC’s 26 Outcomes for graduates, numbered and worded as the GMC does; where several outcomes share a GMC heading, a phrase from the outcome tells them apart. Outcomes 1 and 12 (faded) are general statements, so teaching is counted under the specific outcomes that follow. Red: two sessions or fewer in any year. Open a year to see the lettered sub-outcome behind every cell and its MLA content map link.</p>
   </section>
 
   <div class="note">
     <b>Read these as working drafts</b>
     <ul>
-      <li>The MLA coding was done with AI assistance and hasn’t been independently checked against the GMC content map. A second coder would move some cells.</li>
+      <li>The coding was done with AI assistance and checked against the GMC’s own Outcomes for graduates (2018, updated 2020), Practical skills and procedures (2023) and MLA content map (September 2026). It has not been checked by a second person; a second coder would move some cells.</li>
       <li>Year 2 is a July 2026 snapshot of the 2025/26 MyMBChB timetable. Session types are inferred from tags and titles.</li>
       <li>The three blueprints cover GP teaching only: Years 1 and 3 from 2026/27 materials, Year 2 from 2025/26. Compare patterns across years, not raw counts; the years have different numbers of sessions.</li><li>Year 2’s blueprint is coded from the shorter GP mapping inside the atlas, so its cells rest on thinner evidence than Years 1 and 3.</li>
     </ul>
@@ -116,10 +116,10 @@ footer{font-size:13px;color:var(--mute);margin-top:18px}
 </main>
 <script>
 {
-const CAPS=[[1, "History, examination, differential", 9, 9, 11], [2, "Investigations: request, interpret, act", 5, 5, 3], [3, "Acute and emergency plans", 6, 7, 4], [4, "Chronic condition plans", 6, 7, 4], [5, "Health promotion and prevention", 8, 8, 1], [6, "Communicates with patients and relatives", 12, 7, 11], [7, "Capacity, consent, confidentiality", 2, 2, 5], [8, "Prescribing and medicines", 5, 7, 6], [9, "Manages pain", 1, 1, 1], [10, "Performs procedures safely", 1, 0, 0], [11, "Palliative and end of life", 1, 0, 1], [12, "Legal and ethical, incl. EDI", 6, 3, 5], [13, "Safeguards vulnerable patients", 1, 2, 2], [14, "Complexity, uncertainty, prioritising", 9, 6, 7], [15, "Teamwork", 11, 6, 4], [16, "Manages risk", 0, 0, 0], [17, "Uses and records information", 1, 1, 5], [18, "Guidelines and evidence", 4, 3, 4], [19, "Reflective practice", 7, 1, 8], [20, "Self-care and wellbeing", 4, 0, 2]];
+const CAPS=[[1, "Overarching outcome for graduates", 0, 0, 0], [2, "Professional and ethical responsibilities: behave according to ethical and professional principles", 8, 6, 11], [3, "Professional and ethical responsibilities: personal physical and mental wellbeing", 4, 0, 2], [4, "Legal responsibilities", 1, 1, 0], [5, "Patient safety and quality improvement", 2, 0, 0], [6, "Dealing with complexity and uncertainty", 7, 8, 5], [7, "Safeguarding vulnerable patients", 1, 2, 2], [8, "Leadership and team working: management and leadership of the health service", 0, 0, 0], [9, "Leadership and team working: multi-professional and multi-disciplinary team", 7, 3, 4], [10, "Communication and interpersonal skills: communicate effectively, openly and honestly", 3, 2, 4], [11, "Communication and interpersonal skills: carry out an effective consultation", 5, 3, 9], [12, "Diagnosis and medical management: diagnose and manage clinical presentations safely", 0, 0, 0], [13, "Diagnosis and medical management: core set of practical skills and procedures", 1, 0, 0], [14, "Diagnosis and medical management: make clinical judgements and decisions", 8, 10, 10], [15, "Diagnosis and medical management: nearing or at the end of life", 1, 0, 1], [16, "Diagnosis and medical management: immediate care", 0, 0, 1], [17, "Diagnosis and medical management: recognise when a patient is deteriorating", 6, 7, 3], [18, "Prescribing medications safely", 5, 7, 6], [19, "Using information effectively and safely", 4, 2, 3], [20, "The health service and healthcare systems in the four countries: how patient care is delivered in the health service", 3, 0, 0], [21, "The health service and healthcare systems in the four countries: differences in healthcare systems across the four nations", 0, 0, 0], [22, "Applying biomedical scientific principles", 2, 2, 0], [23, "Applying psychological principles", 1, 1, 1], [24, "Applying social science principles", 3, 1, 0], [25, "Health promotion and illness prevention", 7, 3, 0], [26, "Clinical research and scholarship", 0, 1, 0]];const GEN=[1,12];
 const bar=(n,of,c)=>`<div class="bar" role="img" aria-label="${n} of ${of} sessions"><i style="width:${n/of*100}%;background:var(${c})"></i><em>${n}</em></div>`;
 document.getElementById('rows').innerHTML=CAPS.map(([id,name,a,c,b])=>
- `<div class="row"><span class="cap${(a<=2||c<=2||b<=2)?' thin':''}">${id} · ${name}</span>${bar(a,15,'--y1')}${bar(c,19,'--y2')}${bar(b,12,'--y3')}</div>`).join('');
+ `<div class="row${GEN.includes(id)?' gen':''}"><span class="cap${!GEN.includes(id)&&(a<=2||c<=2||b<=2)?' thin':''}">${id} · ${name}</span>${bar(a,15,'--y1')}${bar(c,19,'--y2')}${bar(b,12,'--y3')}</div>`).join('');
 const BL=[['#E17B34',5],['#17A2A0',3],['#6A5AE0',5],['#E0A32E',1],['#D6457C',3],['#6C7A93',4],['#2F80DE',3],['#35A65A',1],['#B569C4',1],['#C25A48',5],['#E0A32E',1],['#243444',1]];
 document.getElementById('strip').innerHTML=BL.map(([c,w])=>`<i style="flex:${w};background:${c}"></i>`).join('');
 }
