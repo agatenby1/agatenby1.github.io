@@ -68,21 +68,21 @@ footer{font-size:13px;color:var(--mute);margin-top:18px}
     <a class="plate" href="year1.html" style="--c:var(--y1)">
       <div class="m">GP teaching · 2026/27</div>
       <h2>Year 1 GP Blueprint</h2>
-      <div class="figs"><div><b>15</b><span>sessions</span></div><div><b>19/20</b><span>capabilities taught</span></div><div><b>5/20</b><span>ever checked</span></div></div>
+      <div class="figs"><div><b>15</b><span>sessions</span></div><div><b>18/20</b><span>capabilities taught</span></div><div><b>5/20</b><span>ever checked</span></div></div>
       <p>Capability map, six findings with fixes, and a card for each session. Click any cell for the evidence behind it.</p>
       <span class="go">Open Year 1 →</span>
     </a>
     <a class="plate" href="year2-blueprint.html" style="--c:var(--y2)">
       <div class="m">GP teaching · 2025/26</div>
       <h2>Year 2 GP Blueprint</h2>
-      <div class="figs"><div><b>19</b><span>sessions</span></div><div><b>12/20</b><span>capabilities taught</span></div><div><b>3/20</b><span>ever checked</span></div></div>
+      <div class="figs"><div><b>19</b><span>sessions</span></div><div><b>11/20</b><span>capabilities taught</span></div><div><b>3/20</b><span>ever checked</span></div></div>
       <p>Same format: capability map, findings and session cards, coded from the GP mapping held in the Year 2 atlas.</p>
       <span class="go">Open Year 2 →</span>
     </a>
     <a class="plate" href="year3.html" style="--c:var(--y3)">
       <div class="m">GP teaching · 2026/27</div>
       <h2>Year 3 GP Blueprint</h2>
-      <div class="figs"><div><b>12</b><span>sessions</span></div><div><b>16/20</b><span>capabilities taught</span></div><div><b>7/20</b><span>ever checked</span></div></div>
+      <div class="figs"><div><b>12</b><span>sessions</span></div><div><b>15/20</b><span>capabilities taught</span></div><div><b>6/20</b><span>ever checked</span></div></div>
       <p>Same format as Year 1: capability map, findings and session cards, coded from the 2026/27 tutor and student guides.</p>
       <span class="go">Open Year 3 →</span>
     </a>
@@ -101,7 +101,7 @@ footer{font-size:13px;color:var(--mute);margin-top:18px}
     <div class="lg"><span><i style="background:var(--y1)"></i>Sessions touching it. Year 1: of 15</span><span><i style="background:var(--y2)"></i>Year 2: of 19</span><span><i style="background:var(--y3)"></i>Year 3: of 12</span><span style="color:#c2453a">Red: two sessions or fewer in any year</span></div>
     <div class="row hdrow"><span class="cap hd">MLA capability (Domain 3)</span><span class="hd">Year 1</span><span class="hd">Year 2</span><span class="hd">Year 3</span></div>
     <div id="rows"></div>
-    <p style="font-size:13px;opacity:.75;margin:12px 0 0">The rows are the 20 clinical and professional capabilities in Domain 3 of the GMC’s MLA content map, one of its six domains. The numbers are ours, in the GMC’s page order; the GMC does not number them. Row 16: the GMC’s “Manages risk” is about patient safety and raising concerns and does not mention safety-netting; safety-netting teaching is filed there as our reading.</p>
+    <p style="font-size:13px;opacity:.75;margin:12px 0 0">The rows are the 20 clinical and professional capabilities in Domain 3 of the GMC’s MLA content map, one of its six domains. The numbers are ours, in the GMC’s page order; the GMC does not number them. Safety-netting is not a term in the MLA content map or Outcomes for Graduates; it is counted under 14 (complexity and uncertainty) and red flags under 3. Row 16, “Manages risk”, means raising patient-safety concerns in the GMC’s wording, and no GP session is recorded as teaching it.</p>
   </section>
 
   <div class="note">
@@ -116,7 +116,7 @@ footer{font-size:13px;color:var(--mute);margin-top:18px}
 </main>
 <script>
 {
-const CAPS=[[1, "History, examination, differential", 9, 9, 11], [2, "Investigations: request, interpret, act", 5, 5, 3], [3, "Acute and emergency plans", 6, 7, 4], [4, "Chronic condition plans", 6, 7, 4], [5, "Health promotion and prevention", 8, 8, 1], [6, "Communicates with patients and relatives", 12, 7, 11], [7, "Capacity, consent, confidentiality", 2, 2, 5], [8, "Prescribing and medicines", 5, 7, 6], [9, "Manages pain", 1, 1, 1], [10, "Performs procedures safely", 1, 0, 0], [11, "Palliative and end of life", 1, 0, 1], [12, "Legal and ethical, incl. EDI", 6, 3, 5], [13, "Safeguards vulnerable patients", 1, 2, 2], [14, "Complexity, uncertainty, prioritising", 8, 4, 6], [15, "Teamwork", 11, 6, 4], [16, "Manages risk (here: safety-netting)", 5, 6, 3], [17, "Uses and records information", 1, 1, 5], [18, "Guidelines and evidence", 4, 3, 4], [19, "Reflective practice", 7, 1, 8], [20, "Self-care and wellbeing", 4, 0, 2]];
+const CAPS=[[1, "History, examination, differential", 9, 9, 11], [2, "Investigations: request, interpret, act", 5, 5, 3], [3, "Acute and emergency plans", 6, 7, 4], [4, "Chronic condition plans", 6, 7, 4], [5, "Health promotion and prevention", 8, 8, 1], [6, "Communicates with patients and relatives", 12, 7, 11], [7, "Capacity, consent, confidentiality", 2, 2, 5], [8, "Prescribing and medicines", 5, 7, 6], [9, "Manages pain", 1, 1, 1], [10, "Performs procedures safely", 1, 0, 0], [11, "Palliative and end of life", 1, 0, 1], [12, "Legal and ethical, incl. EDI", 6, 3, 5], [13, "Safeguards vulnerable patients", 1, 2, 2], [14, "Complexity, uncertainty, prioritising", 9, 6, 7], [15, "Teamwork", 11, 6, 4], [16, "Manages risk", 0, 0, 0], [17, "Uses and records information", 1, 1, 5], [18, "Guidelines and evidence", 4, 3, 4], [19, "Reflective practice", 7, 1, 8], [20, "Self-care and wellbeing", 4, 0, 2]];
 const bar=(n,of,c)=>`<div class="bar" role="img" aria-label="${n} of ${of} sessions"><i style="width:${n/of*100}%;background:var(${c})"></i><em>${n}</em></div>`;
 document.getElementById('rows').innerHTML=CAPS.map(([id,name,a,c,b])=>
  `<div class="row"><span class="cap${(a<=2||c<=2||b<=2)?' thin':''}">${id} · ${name}</span>${bar(a,15,'--y1')}${bar(c,19,'--y2')}${bar(b,12,'--y3')}</div>`).join('');
